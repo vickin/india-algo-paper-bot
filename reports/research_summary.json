@@ -1,0 +1,440 @@
+{
+ "variants": [
+  {
+   "variant": "core 3, quarterly, top 1, no filter",
+   "train_sharpe": 0.6691533574913808,
+   "train_cagr": 0.16179573567349625,
+   "test_sharpe": 0.5846447388562526,
+   "test_cagr": 0.1637524279182092,
+   "full_cagr": 0.16305336212463017,
+   "max_dd": -0.31675909070735464,
+   "trades": 27,
+   "costs": 472.92767203416895
+  },
+  {
+   "variant": "core 3, quarterly, top 1, 200-day filter",
+   "train_sharpe": 0.6691533574913808,
+   "train_cagr": 0.16179573567349625,
+   "test_sharpe": 0.7861893830657057,
+   "test_cagr": 0.20739898164789827,
+   "full_cagr": 0.18455278980211332,
+   "max_dd": -0.27269778797531974,
+   "trades": 29,
+   "costs": 567.0211605844083
+  },
+  {
+   "variant": "liquid 5, quarterly, top 2, 200-day filter",
+   "train_sharpe": 0.5655788970258193,
+   "train_cagr": 0.14044839165891565,
+   "test_sharpe": 0.754601170027953,
+   "test_cagr": 0.17538937784181563,
+   "full_cagr": 0.15782093372278982,
+   "max_dd": -0.21673529502878996,
+   "trades": 70,
+   "costs": 937.7185060569295
+  },
+  {
+   "variant": "liquid 5, quarterly, top 2, no filter",
+   "train_sharpe": 0.5655788970258193,
+   "train_cagr": 0.14044839165891565,
+   "test_sharpe": 0.754601170027953,
+   "test_cagr": 0.17538937784181563,
+   "full_cagr": 0.15782093372278982,
+   "max_dd": -0.21673529502878996,
+   "trades": 70,
+   "costs": 937.7185060569295
+  },
+  {
+   "variant": "Nifty + gold, quarterly, top 1, 200-day filter",
+   "train_sharpe": 0.4688287077512921,
+   "train_cagr": 0.11579422997690458,
+   "test_sharpe": 0.4814551297592239,
+   "test_cagr": 0.13512081428671574,
+   "full_cagr": 0.1254680366863521,
+   "max_dd": -0.2439550665700868,
+   "trades": 25,
+   "costs": 414.0093672885277
+  },
+  {
+   "variant": "Nifty + gold, quarterly, top 1, no filter",
+   "train_sharpe": 0.36830636086397966,
+   "train_cagr": 0.10342900878439942,
+   "test_sharpe": 0.31418410443611966,
+   "test_cagr": 0.1034861412040764,
+   "full_cagr": 0.10355916336038584,
+   "max_dd": -0.3167039317001028,
+   "trades": 23,
+   "costs": 344.0570518650332
+  },
+  {
+   "variant": "core 3, monthly, top 1, no filter",
+   "train_sharpe": 0.35782787128762883,
+   "train_cagr": 0.10566269286473928,
+   "test_sharpe": 0.6666028468763294,
+   "test_cagr": 0.17834507260946308,
+   "full_cagr": 0.1415349675846309,
+   "max_dd": -0.2921034866435116,
+   "trades": 45,
+   "costs": 801.6802905378048
+  },
+  {
+   "variant": "core 3, monthly, top 1, 200-day filter",
+   "train_sharpe": 0.3376413195781597,
+   "train_cagr": 0.10239535036917435,
+   "test_sharpe": 0.6601702095810876,
+   "test_cagr": 0.17644022877146992,
+   "full_cagr": 0.13892267608870346,
+   "max_dd": -0.2917893029288249,
+   "trades": 47,
+   "costs": 812.8525761466135
+  },
+  {
+   "variant": "liquid 5, quarterly, top 1, no filter",
+   "train_sharpe": 0.2874198203333068,
+   "train_cagr": 0.10147947836971238,
+   "test_sharpe": 0.525175525241411,
+   "test_cagr": 0.15839053124802271,
+   "full_cagr": 0.1294935865682192,
+   "max_dd": -0.36523293919794064,
+   "trades": 37,
+   "costs": 668.8630744459851
+  },
+  {
+   "variant": "liquid 5, quarterly, top 1, 200-day filter",
+   "train_sharpe": 0.2874198203333068,
+   "train_cagr": 0.10147947836971238,
+   "test_sharpe": 0.525175525241411,
+   "test_cagr": 0.15839053124802271,
+   "full_cagr": 0.1294935865682192,
+   "max_dd": -0.36523293919794064,
+   "trades": 37,
+   "costs": 668.8630744459851
+  },
+  {
+   "variant": "all 8 ETFs, quarterly, top 1, no filter",
+   "train_sharpe": 0.26746471648959447,
+   "train_cagr": 0.09799935083640876,
+   "test_sharpe": 0.4634580330175933,
+   "test_cagr": 0.15485910279918724,
+   "full_cagr": 0.12598615344862685,
+   "max_dd": -0.4293243580931051,
+   "trades": 43,
+   "costs": 777.0738454303121
+  },
+  {
+   "variant": "all 8 ETFs, quarterly, top 1, 200-day filter",
+   "train_sharpe": 0.26746471648959447,
+   "train_cagr": 0.09799935083640876,
+   "test_sharpe": 0.4634580330175933,
+   "test_cagr": 0.15485910279918724,
+   "full_cagr": 0.12598615344862685,
+   "max_dd": -0.4293243580931051,
+   "trades": 43,
+   "costs": 777.0738454303121
+  },
+  {
+   "variant": "all 8 ETFs, quarterly, top 2, 200-day filter",
+   "train_sharpe": 0.2568924163882908,
+   "train_cagr": 0.09130444628597223,
+   "test_sharpe": 0.5370949998197065,
+   "test_cagr": 0.15723727549134736,
+   "full_cagr": 0.12371112687786456,
+   "max_dd": -0.3328246438908069,
+   "trades": 86,
+   "costs": 1104.6445078524187
+  },
+  {
+   "variant": "all 8 ETFs, quarterly, top 2, no filter",
+   "train_sharpe": 0.2568924163882908,
+   "train_cagr": 0.09130444628597223,
+   "test_sharpe": 0.5370949998197065,
+   "test_cagr": 0.15723727549134736,
+   "full_cagr": 0.12371112687786456,
+   "max_dd": -0.3328246438908069,
+   "trades": 86,
+   "costs": 1104.6445078524187
+  },
+  {
+   "variant": "core 3, quarterly, top 2, 200-day filter",
+   "train_sharpe": 0.2542991759822694,
+   "train_cagr": 0.08226280276700026,
+   "test_sharpe": 0.5167878782727043,
+   "test_cagr": 0.12268934814648036,
+   "full_cagr": 0.10239034693406923,
+   "max_dd": -0.18935173487054702,
+   "trades": 68,
+   "costs": 800.5804316558609
+  },
+  {
+   "variant": "Nifty + gold, monthly, top 1, 200-day filter",
+   "train_sharpe": 0.21294511731840013,
+   "train_cagr": 0.08059572960464889,
+   "test_sharpe": 0.703358519311004,
+   "test_cagr": 0.17808856878663204,
+   "full_cagr": 0.1283381770118408,
+   "max_dd": -0.24381524621891681,
+   "trades": 39,
+   "costs": 638.0436812290278
+  },
+  {
+   "variant": "core 3, quarterly, top 2, no filter",
+   "train_sharpe": 0.19579120553482857,
+   "train_cagr": 0.07656980958691428,
+   "test_sharpe": 0.3853426611994647,
+   "test_cagr": 0.10507920040809515,
+   "full_cagr": 0.09097032737932054,
+   "max_dd": -0.20974338482177912,
+   "trades": 67,
+   "costs": 782.3749500062744
+  },
+  {
+   "variant": "Nifty + gold, monthly, top 1, no filter",
+   "train_sharpe": 0.1844534466718293,
+   "train_cagr": 0.07677693868346736,
+   "test_sharpe": 0.6165781999866216,
+   "test_cagr": 0.16141391668645477,
+   "full_cagr": 0.11837493699504864,
+   "max_dd": -0.26653593781157126,
+   "trades": 49,
+   "costs": 822.3673672472961
+  },
+  {
+   "variant": "liquid 5, monthly, top 1, no filter",
+   "train_sharpe": 0.17034656680996466,
+   "train_cagr": 0.07473396868687154,
+   "test_sharpe": 0.4762461803923125,
+   "test_cagr": 0.14248185550796233,
+   "full_cagr": 0.10793298112190164,
+   "max_dd": -0.3668580804938768,
+   "trades": 61,
+   "costs": 973.612220113091
+  },
+  {
+   "variant": "liquid 5, monthly, top 1, 200-day filter",
+   "train_sharpe": 0.1610132930335054,
+   "train_cagr": 0.07272059417128718,
+   "test_sharpe": 0.47908974413597905,
+   "test_cagr": 0.14333503951826887,
+   "full_cagr": 0.10730145238490274,
+   "max_dd": -0.36792249420219036,
+   "trades": 63,
+   "costs": 995.841728100073
+  },
+  {
+   "variant": "all 8 ETFs, monthly, top 1, no filter",
+   "train_sharpe": 0.15663512880998356,
+   "train_cagr": 0.07084613870781986,
+   "test_sharpe": 0.927888085898975,
+   "test_cagr": 0.3002117908599924,
+   "full_cagr": 0.17940771769799713,
+   "max_dd": -0.3896591085337412,
+   "trades": 63,
+   "costs": 1246.9452622632255
+  },
+  {
+   "variant": "Nifty only, monthly, top 1, 200-day filter",
+   "train_sharpe": 0.15114485223443272,
+   "train_cagr": 0.0708178432401132,
+   "test_sharpe": 0.3679364993356248,
+   "test_cagr": 0.09514273893424519,
+   "full_cagr": 0.0831343001054996,
+   "max_dd": -0.20574254871263598,
+   "trades": 45,
+   "costs": 710.3192613411738
+  },
+  {
+   "variant": "all 8 ETFs, monthly, top 1, 200-day filter",
+   "train_sharpe": 0.13978617410760052,
+   "train_cagr": 0.0670481161089791,
+   "test_sharpe": 0.9283082437261758,
+   "test_cagr": 0.2999308270003269,
+   "full_cagr": 0.17717744461874618,
+   "max_dd": -0.3868103106571892,
+   "trades": 65,
+   "costs": 1256.7203011165864
+  },
+  {
+   "variant": "core 3, monthly, top 2, no filter",
+   "train_sharpe": 0.13010588214705357,
+   "train_cagr": 0.06885661782795416,
+   "test_sharpe": 0.4864245486494753,
+   "test_cagr": 0.12075204907428772,
+   "full_cagr": 0.09475599393974421,
+   "max_dd": -0.2316978888077006,
+   "trades": 109,
+   "costs": 1289.8487619195516
+  },
+  {
+   "variant": "core 3, monthly, top 2, 200-day filter",
+   "train_sharpe": 0.12569929186514714,
+   "train_cagr": 0.06829923636441393,
+   "test_sharpe": 0.532832582787303,
+   "test_cagr": 0.12700219475881225,
+   "full_cagr": 0.09748512797439135,
+   "max_dd": -0.23144479347438063,
+   "trades": 105,
+   "costs": 1221.6255822120006
+  },
+  {
+   "variant": "liquid 5, monthly, top 2, no filter",
+   "train_sharpe": 0.055495059897421255,
+   "train_cagr": 0.05734383126714304,
+   "test_sharpe": 0.7612394646765508,
+   "test_cagr": 0.17725465498419846,
+   "full_cagr": 0.11554296216845272,
+   "max_dd": -0.2908779121320031,
+   "trades": 112,
+   "costs": 1308.280797282276
+  },
+  {
+   "variant": "liquid 5, monthly, top 2, 200-day filter",
+   "train_sharpe": 0.04409786331870575,
+   "train_cagr": 0.05563423295607217,
+   "test_sharpe": 0.7091313943377865,
+   "test_cagr": 0.16671112170314517,
+   "full_cagr": 0.10965937074300203,
+   "max_dd": -0.2905086580273962,
+   "trades": 121,
+   "costs": 1363.4326888168994
+  },
+  {
+   "variant": "Nifty + gold, quarterly, top 2, no filter",
+   "train_sharpe": 0.029963777604970404,
+   "train_cagr": 0.059321257771338454,
+   "test_sharpe": 0.3603885213055123,
+   "test_cagr": 0.09565434710094833,
+   "full_cagr": 0.077445074305722,
+   "max_dd": -0.20378325211097148,
+   "trades": 62,
+   "costs": 691.6668338196896
+  },
+  {
+   "variant": "Nifty + gold, monthly, top 2, 200-day filter",
+   "train_sharpe": -0.0017363364022817136,
+   "train_cagr": 0.0575710352523382,
+   "test_sharpe": 0.6874748731495031,
+   "test_cagr": 0.12900240602507385,
+   "full_cagr": 0.09238021435523192,
+   "max_dd": -0.13643013883183186,
+   "trades": 103,
+   "costs": 1159.1137615679893
+  },
+  {
+   "variant": "Nifty + gold, quarterly, top 2, 200-day filter",
+   "train_sharpe": -0.010082504403929764,
+   "train_cagr": 0.05607729924619953,
+   "test_sharpe": 0.47865628170608787,
+   "test_cagr": 0.10867042044950148,
+   "full_cagr": 0.08212451770171136,
+   "max_dd": -0.19331044845452228,
+   "trades": 64,
+   "costs": 720.5723476331514
+  },
+  {
+   "variant": "Nifty + gold, monthly, top 2, no filter",
+   "train_sharpe": -0.012270307968559088,
+   "train_cagr": 0.056714395776797266,
+   "test_sharpe": 0.5494883882734688,
+   "test_cagr": 0.11458550641021081,
+   "full_cagr": 0.0849767118387661,
+   "max_dd": -0.14004745954508413,
+   "trades": 125,
+   "costs": 1398.598495807287
+  },
+  {
+   "variant": "all 8 ETFs, monthly, top 2, no filter",
+   "train_sharpe": -0.26205292638034516,
+   "train_cagr": 0.0022637558416420678,
+   "test_sharpe": 0.6292332118007694,
+   "test_cagr": 0.17506665965871826,
+   "full_cagr": 0.08496356122235205,
+   "max_dd": -0.44943169796368143,
+   "trades": 140,
+   "costs": 1555.6216763353711
+  },
+  {
+   "variant": "all 8 ETFs, monthly, top 2, 200-day filter",
+   "train_sharpe": -0.27440128503145683,
+   "train_cagr": 0.0006341892616785749,
+   "test_sharpe": 0.6269001532893114,
+   "test_cagr": 0.17392742725536392,
+   "full_cagr": 0.08355381805314965,
+   "max_dd": -0.44879461637807405,
+   "trades": 146,
+   "costs": 1623.194811155814
+  },
+  {
+   "variant": "Nifty only, quarterly, top 1, 200-day filter",
+   "train_sharpe": -0.30368450442824707,
+   "train_cagr": 0.012949382845749868,
+   "test_sharpe": 0.03426313495502761,
+   "test_cagr": 0.05824491110481911,
+   "full_cagr": 0.03552099293159183,
+   "max_dd": -0.3993368384021717,
+   "trades": 35,
+   "costs": 476.57931775527686
+  }
+ ],
+ "benchmark": {
+  "train_sharpe": 0.31335434969585124,
+  "train_cagr": 0.0999582048215939,
+  "test_sharpe": 0.5027701137952535,
+  "test_cagr": 0.12092421028334899,
+  "full_cagr": 0.11062423871377214,
+  "max_dd": -0.36107556930448814
+ },
+ "walk_forward": [
+  {
+   "year": 2019,
+   "picked": "Nifty only, monthly, top 1, 200-day filter",
+   "return": -0.026539531750465528,
+   "nifty": 0.13514421130856236
+  },
+  {
+   "year": 2020,
+   "picked": "core 3, quarterly, top 1, 200-day filter",
+   "return": 0.551167335276087,
+   "nifty": 0.15325181807464583
+  },
+  {
+   "year": 2021,
+   "picked": "core 3, quarterly, top 1, 200-day filter",
+   "return": 0.2585810645972326,
+   "nifty": 0.2583015735119931
+  },
+  {
+   "year": 2022,
+   "picked": "core 3, quarterly, top 1, 200-day filter",
+   "return": -0.09927038004854183,
+   "nifty": 0.05434142043866785
+  },
+  {
+   "year": 2023,
+   "picked": "core 3, quarterly, top 1, 200-day filter",
+   "return": 0.06069853729932273,
+   "nifty": 0.20922981676569274
+  },
+  {
+   "year": 2024,
+   "picked": "liquid 5, quarterly, top 2, 200-day filter",
+   "return": 0.17686188931301397,
+   "nifty": 0.10320931854241921
+  },
+  {
+   "year": 2025,
+   "picked": "liquid 5, quarterly, top 2, 200-day filter",
+   "return": 0.24758844047555928,
+   "nifty": 0.11624476436277398
+  },
+  {
+   "year": 2026,
+   "picked": "core 3, quarterly, top 1, 200-day filter",
+   "return": 0.15572534604017144,
+   "nifty": 0.0006753923712901067
+  }
+ ],
+ "walk_total": 2.0810309257228283,
+ "nifty_total": 1.587978229984338,
+ "beat_in_test": 26,
+ "split_year": 2021
+}
