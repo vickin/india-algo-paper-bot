@@ -51,17 +51,30 @@ def load_prices(tickers, start="2014-01-01", end=None, refresh=True) -> pd.DataF
     return close[list(tickers)]
 
 
-def remove_spikes(close: pd.DataFrame, threshold=0.25) -> pd.DataFrame:
-    """Blank out one-day bad prints: a move of more than `threshold` that fully reverses the next day.
+def remove_spikes(close: pd.DataFrame, threshold=0.25, max_days=3) -> pd.DataFrame:
+    """Blank out short runs of bad prints: a jump of more than `threshold` after which the price
+    returns to within threshold/5 of the last good close within `max_days` days.
 
-    Yahoo has these around splits (NIFTYBEES on 2019-12-19, for example). Real moves don't reverse
-    by the same amount the next day, so they are kept.
+    Yahoo has these around splits (NIFTYBEES in Dec 2019, for example). Real moves don't snap
+    back to the old price within a few days, so they are kept.
     """
     out = close.copy()
     for t in out.columns:
         s = out[t].dropna()
-        r = s.pct_change()
-        back = s.shift(-1) / s.shift(1) - 1   # tomorrow vs yesterday
-        bad = (r.abs() > threshold) & (back.abs() < threshold / 5)
-        out.loc[bad[bad].index, t] = float("nan")
-    return out.ffill(limit=3)
+        v = s.to_numpy(dtype=float, copy=True)
+        bad = []
+        i = 1
+        while i < len(v):
+            prev = v[i - 1]
+            if abs(v[i] / prev - 1) > threshold:
+                for k in range(1, max_days + 1):
+                    j = i + k
+                    if j < len(v) and abs(v[j] / prev - 1) < threshold / 5:
+                        bad.extend(range(i, j))
+                        v[i:j] = prev
+                        i = j
+                        break
+            i += 1
+        if bad:
+            out.loc[s.index[bad], t] = float("nan")
+    return out.ffill(limit=max_days)

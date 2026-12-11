@@ -102,3 +102,11 @@ def test_remove_spikes_keeps_real_moves():
     out = remove_spikes(df)
     assert out["A"].iloc[2] == 101          # bad print replaced by the previous close
     assert out["B"].iloc[2] == 60           # a real crash that does not reverse is kept
+
+
+def test_remove_two_day_bad_print():
+    from indiabot.data import remove_spikes
+    idx = pd.bdate_range("2020-01-01", periods=6)
+    df = pd.DataFrame({"A": [100, 101, 11, 12, 102, 103]}, index=idx, dtype=float)
+    out = remove_spikes(df)
+    assert list(out["A"]) == [100, 101, 101, 101, 102, 103]
