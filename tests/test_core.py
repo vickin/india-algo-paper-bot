@@ -93,3 +93,12 @@ def test_paper_matches_backtest_trades(tmp_path, monkeypatch):
     assert pp == bt
     assert state["equity"][-1]["value"] == pytest.approx(pf.value({**px.iloc[-1].to_dict(),
         CASH: paper._cash_price(c, state["started"], px.index[-1])}), rel=1e-6)
+
+
+def test_remove_spikes_keeps_real_moves():
+    from indiabot.data import remove_spikes
+    idx = pd.bdate_range("2020-01-01", periods=6)
+    df = pd.DataFrame({"A": [100, 101, 11, 102, 103, 104], "B": [100, 100, 60, 61, 62, 63]}, index=idx, dtype=float)
+    out = remove_spikes(df)
+    assert out["A"].iloc[2] == 101          # bad print replaced by the previous close
+    assert out["B"].iloc[2] == 60           # a real crash that does not reverse is kept
