@@ -9,6 +9,7 @@ filled at the next trading day's close, with the same charges and whole units.
 """
 
 import argparse
+import copy
 import json
 import os
 import urllib.parse
@@ -28,9 +29,10 @@ def _cash_price(cfg, start_date, d):
     return CASH_START_PRICE * (1 + cfg["cash"]["annual_yield"]) ** (days / 365.0)
 
 
-def load_state(cfg, today):
-    if STATE.exists():
-        return json.loads(STATE.read_text())
+def load_state(cfg, today, path=None):
+    path = path or STATE
+    if path.exists():
+        return json.loads(path.read_text())
     return {
         "started": str(today.date()),
         "capital": cfg["capital"],
@@ -52,6 +54,7 @@ def step(cfg, prices: pd.DataFrame, state: dict) -> list:
     done = {e["date"] for e in state["equity"]}
     bm = cfg["benchmark"]
     px = prices.ffill()
+    univ = px[[t for t in cfg["universe"]]]   # only these can be picked
 
     for d in px.index:
         ds = str(d.date())
@@ -68,7 +71,7 @@ def step(cfg, prices: pd.DataFrame, state: dict) -> list:
         if not state["equity"] and state["pending"] is None and state["last_signal"] is None:
             prev = px.index[px.index < d]
             if len(prev):
-                w = target_weights(px, prev[-1], p, [])
+                w = target_weights(univ, prev[-1], p, [])
                 state["pending"] = {"signal_date": str(prev[-1].date()), "weights": w}
 
         if state["pending"]:
@@ -92,8 +95,10 @@ def step(cfg, prices: pd.DataFrame, state: dict) -> list:
             # Last row we have. If tomorrow (calendar) is a new month, the signal is due now;
             # the next run fills it at the next close.
             is_month_end = (d + pd.offsets.BDay(1)).month != d.month
+        if p.rebalance == "quarterly" and d.month not in (3, 6, 9, 12):
+            is_month_end = False
         if is_month_end and state["last_signal"] != ds:
-            w = target_weights(px, d, p, pf.holdings())
+            w = target_weights(univ, d, p, pf.holdings())
             state["pending"] = {"signal_date": ds, "weights": w}
             notes.append(f"{ds}: month-end signal -> {', '.join(f'{t} {v:.0%}' for t, v in w.items())}")
 
@@ -111,7 +116,7 @@ def summary(cfg, prices, state) -> str:
     last = eq.iloc[-1]
     week = eq[eq.index > eq.index[-1] - pd.Timedelta(days=7)]
     wk_start = eq[eq.index <= week.index[0]].iloc[-2] if len(eq) > len(week) else eq.iloc[0]
-    sc = scores(prices.ffill(), prices.index[-1], Params.from_config(cfg["strategy"]))
+    sc = scores(prices.ffill()[[t for t in cfg["universe"]]], prices.index[-1], Params.from_config(cfg["strategy"]))
     px = prices.ffill().iloc[-1]
     hold = [f"- {t}: {u} units, ₹{u * (px[t] if t in px else _cash_price(cfg, state['started'], prices.index[-1])):,.0f}"
             for t, u in pf.units.items()]
@@ -143,7 +148,7 @@ def latest_snapshot(cfg, prices, state) -> dict:
     """Prices and ranking at the latest close, for the dashboard."""
     px = prices.ffill()
     d = px.index[-1]
-    sc = scores(px, d, Params.from_config(cfg["strategy"]))
+    sc = scores(px[[t for t in cfg["universe"]]], d, Params.from_config(cfg["strategy"]))
     last = {t: float(v) for t, v in px.iloc[-1].items() if pd.notna(v)}
     last[CASH] = _cash_price(cfg, state["started"], d)
     return {
@@ -173,26 +178,43 @@ def send_telegram(text: str):
     return True
 
 
+def bots(base) -> list:
+    """(id, name, ledger path, config) for each paper bot in config.yaml."""
+    out = []
+    for b in base.get("paper_bots") or [{"id": "main", "name": "Paper bot", "ledger": "state/ledger.json"}]:
+        cfg = copy.deepcopy(base)
+        if b.get("universe"):
+            cfg["universe"] = {t: base["universe"][t] for t in b["universe"]}
+        cfg["strategy"].update(b.get("strategy") or {})
+        out.append((b["id"], b["name"], ROOT / b["ledger"], cfg))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--cached", action="store_true")
     args = ap.parse_args()
     from .data import load_prices
-    cfg = load_config()
-    prices = load_prices(list(cfg["universe"]), start="2013-06-01", refresh=not args.cached)
+    base = load_config()
+    prices = load_prices(list(base["universe"]), start="2013-06-01", refresh=not args.cached)
     prices = drop_unfinished_day(prices)
-    state = load_state(cfg, prices.index[-1])
-    notes = step(cfg, prices, state)
-    state["latest"] = latest_snapshot(cfg, prices, state)
-    STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(state, indent=1))
-    for n in notes:
-        print(n)
-    if notes:
-        send_telegram("Paper bot\n" + "\n".join(notes))
-    if args.summary:
-        text = summary(cfg, prices, state)
+    texts = []
+    for bot_id, name, path, cfg in bots(base):
+        state = load_state(cfg, prices.index[-1], path)
+        state["name"] = name
+        notes = step(cfg, prices, state)
+        state["latest"] = latest_snapshot(cfg, prices, state)
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(state, indent=1))
+        for n in notes:
+            print(f"[{name}] {n}")
+        if notes:
+            send_telegram(f"Paper bot: {name}\n" + "\n".join(notes))
+        if args.summary:
+            texts.append(f"## {name}\n\n" + summary(cfg, prices, state).split("\n", 2)[2])
+    if args.summary and texts:
+        text = f"# Paper bots, week to {prices.index[-1].date()}\n\n" + "\n".join(texts)
         (ROOT / "reports").mkdir(exist_ok=True)
         (ROOT / "reports" / "weekly.md").write_text(text)
         print(text)

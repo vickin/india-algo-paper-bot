@@ -5,6 +5,7 @@
 """
 
 import argparse
+import copy
 import json
 import math
 
@@ -13,6 +14,7 @@ import pandas as pd
 from .common import ROOT, kinds, load_config, metrics, month_end_signal_dates, with_cash, yearly_returns
 from .costs import order_charges
 from .portfolio import Portfolio
+from .tax import fy_of, tax_for
 from .strategy import Params, scores, target_weights
 
 
@@ -42,8 +44,17 @@ def run(cfg: dict, prices: pd.DataFrame, capital: float):
     if len(prior):
         pending = target_weights(px.drop(columns=["CASH"]), prior[-1], p, [])
 
+    tax_cfg = cfg.get("tax") or {}
+    taxed = bool(tax_cfg.get("enabled"))
+    slab = tax_cfg.get("slab_rate", 0.30)
+    fy_now = fy_of(days[0])
+
     for d in days:
         row = px.loc[d].to_dict()
+        if taxed and fy_of(d) != fy_now:
+            # New financial year: pay last year's tax out of cash (selling units isn't modelled).
+            pf.pay_tax(tax_for([r for r in pf.realized if fy_of(r["date"]) == fy_now], slab))
+            fy_now = fy_of(d)
         if pending is not None:
             pf.rebalance(d, pending, row, k, slip)
             log.append({"date": str(d.date()), "weights": pending,
@@ -53,6 +64,53 @@ def run(cfg: dict, prices: pd.DataFrame, capital: float):
         if d in signals and d != days[-1]:
             pending = target_weights(px.drop(columns=["CASH"]), d, p, pf.holdings())
     return pd.Series(equity), pf, log
+
+
+def after_tax_exit(cfg, pf: Portfolio, prices: pd.DataFrame) -> float:
+    """Value if everything were sold at the last close, after charges and this year's unpaid tax."""
+    k = kinds(cfg)
+    slip = cfg["costs"]["slippage_pct"]
+    slab = (cfg.get("tax") or {}).get("slab_rate", 0.30)
+    px = with_cash(prices, cfg["cash"]["annual_yield"],
+                   base=prices.index[prices.index >= pd.Timestamp(cfg["backtest"]["start"])][0]).ffill()
+    d = px.index[-1]
+    row = px.loc[d].to_dict()
+    sim = Portfolio.from_dict(copy.deepcopy(pf.to_dict()))
+    for t, u in list(sim.units.items()):
+        sim._trade(d, t, "sell", u, row[t], k.get(t, "equity"), slip)
+    fy = fy_of(d)
+    return sim.cash - tax_for([r for r in sim.realized if fy_of(r["date"]) == fy], slab)
+
+
+def buy_and_hold_after_tax(cfg, prices: pd.DataFrame, capital: float) -> float:
+    """The benchmark sold at the last close: sell charges, then capital gains tax."""
+    t = cfg["benchmark"]
+    slip = cfg["costs"]["slippage_pct"]
+    s = prices[t].ffill().loc[pd.Timestamp(cfg["backtest"]["start"]):]
+    p0, p1 = s.iloc[0], s.iloc[-1]
+    qty = math.floor(capital / p0)
+    while qty > 0 and qty * p0 + order_charges("buy", qty * p0, "equity", slip).total > capital:
+        qty -= 1
+    spent = qty * p0 + order_charges("buy", qty * p0, "equity", slip).total
+    proceeds = qty * p1 - order_charges("sell", qty * p1, "equity", slip).total
+    long_term = (s.index[-1] - s.index[0]).days > 365
+    tax = tax_for([{"date": str(s.index[-1].date()), "kind": "equity", "gain": proceeds - spent,
+                    "long_term": long_term}], (cfg.get("tax") or {}).get("slab_rate", 0.30))
+    return proceeds - tax + (capital - spent)
+
+
+def after_tax(cfg, prices, capital) -> dict:
+    """Run with yearly tax payments, then sell everything at the end; same for the benchmark."""
+    ct = copy.deepcopy(cfg)
+    ct.setdefault("tax", {})["enabled"] = True
+    eq, pf, _ = run(ct, prices, capital)
+    exit_value = after_tax_exit(ct, pf, prices[list(ct["universe"])])
+    bench_value = buy_and_hold_after_tax(ct, prices, capital)
+    yrs = (eq.index[-1] - eq.index[0]).days / 365.25
+    return {"taxes_paid": pf.taxes_paid, "strategy_value": exit_value, "benchmark_value": bench_value,
+            "strategy_cagr": (exit_value / capital) ** (1 / yrs) - 1,
+            "benchmark_cagr": (bench_value / capital) ** (1 / yrs) - 1,
+            "slab_rate": ct["tax"].get("slab_rate", 0.30)}
 
 
 def buy_and_hold(cfg, prices: pd.DataFrame, capital: float) -> pd.Series:
@@ -77,6 +135,7 @@ def report(cfg, prices) -> str:
     eq, pf, log = run(cfg, prices, cap)
     bh = buy_and_hold(cfg, prices, cap).reindex(eq.index).ffill()
     m, mb = metrics(eq), metrics(bh)
+    at = after_tax(cfg, prices, cap)
 
     # Same strategy at larger sizes, to show how much the fixed DP charge costs at ₹5,000.
     scale = []
@@ -105,6 +164,12 @@ def report(cfg, prices) -> str:
         f"| Sharpe (rf 6%) | {m['sharpe']:.2f} | {mb['sharpe']:.2f} |",
         f"| Trades | {len(pf.trades)} | 1 |",
         f"| Costs paid | ₹{pf.costs_paid:,.0f} | — |",
+        f"| Tax paid along the way (est.) | ₹{at['taxes_paid']:,.0f} | ₹0 |",
+        f"| Value after selling everything and paying tax | ₹{at['strategy_value']:,.0f} | ₹{at['benchmark_value']:,.0f} |",
+        f"| CAGR after tax | {_pct(at['strategy_cagr'])} | {_pct(at['benchmark_cagr'])} |",
+        "",
+        f"Tax estimate: today's rules for every year, slab rate {at['slab_rate']:.0%} for short-term gold and "
+        "international ETF gains, tax paid from cash each April. Cess, surcharge and other income ignored.",
         "",
         "## Calendar-year returns",
         "",
@@ -145,6 +210,7 @@ def report(cfg, prices) -> str:
         "signal": [{"ticker": t, "score": None if pd.isna(r["score"]) else r["score"],
                     "above_trend": bool(r["above_trend"]), "eligible": bool(r["eligible"])} for t, r in sc.iterrows()],
         "signal_date": str(prices.index[-1].date()),
+        "after_tax": at,
     }
     (out / "backtest_summary.json").write_text(json.dumps(summary, indent=1, default=float))
     try:

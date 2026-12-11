@@ -137,3 +137,48 @@ def test_quarterly_trades_less_and_filter_off_runs():
     _, quarterly, _ = run(c, px, 5000)
     assert len(quarterly.trades) < len(monthly.trades)
     assert {t["date"][5:7] for t in quarterly.trades[2:]} <= {"01", "04", "07", "10"}
+
+
+def test_tax_rules():
+    from indiabot.tax import tax_for, fy_of
+    assert fy_of("2026-03-31") == 2025 and fy_of("2026-04-01") == 2026
+    st = [{"date": "2026-05-01", "kind": "equity", "gain": 1000, "long_term": False}]
+    lt = [{"date": "2026-05-01", "kind": "equity", "gain": 1000, "long_term": True}]
+    gold = [{"date": "2026-05-01", "kind": "gold", "gain": 1000, "long_term": False}]
+    assert tax_for(st) == pytest.approx(200)
+    assert tax_for(lt) == 0          # under the ₹1.25 lakh exemption
+    assert tax_for(gold, 0.30) == pytest.approx(300)
+
+
+def test_fifo_gains_and_after_tax():
+    from indiabot.backtest import after_tax
+    c = cfg()
+    px = synthetic()
+    _, pf, _ = run(c, px, 5000)
+    sells = sum(1 for t in pf.trades if t["side"] == "sell" and t["ticker"] != CASH)
+    assert sells and len({(r["date"], r["ticker"]) for r in pf.realized}) == sells
+    at = after_tax(c, px, 5000)
+    assert at["strategy_value"] > 0 and at["benchmark_value"] > 0
+
+
+def test_paper_matches_backtest_quarterly_subset(tmp_path, monkeypatch):
+    c = cfg()
+    c["universe"] = {"UP.NS": {"kind": "equity"}, "GOLDBEES.NS": {"kind": "gold"}, "FLAT.NS": {"kind": "equity"}}
+    c["strategy"].update({"rebalance": "quarterly", "top_n": 1, "trend_sma_days": 0})
+    px = synthetic()
+    start = px.index[px.index >= "2020-01-01"][0]
+    state = paper.load_state(c, start, tmp_path / "l.json")
+    for i in range(px.index.get_loc(start), len(px)):
+        paper.step(c, px.iloc[: i + 1], state)
+    _, pf, _ = run(c, px, 5000)
+    bt = [(t["date"], t["ticker"], t["side"], t["qty"]) for t in pf.trades]
+    pp = [(t["date"], t["ticker"], t["side"], t["qty"]) for t in state["portfolio"]["trades"]]
+    assert pp == bt and len(bt) > 2
+
+
+def test_bots_from_config():
+    from indiabot.common import load_config
+    b = paper.bots(load_config())
+    assert [x[0] for x in b] == ["rotation8", "core3q"]
+    assert list(b[1][3]["universe"]) == ["NIFTYBEES.NS", "JUNIORBEES.NS", "GOLDBEES.NS"]
+    assert b[0][3]["strategy"].get("rebalance", "monthly") == "monthly"

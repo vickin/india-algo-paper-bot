@@ -15,6 +15,18 @@ universe:
 
 benchmark: NIFTYBEES.NS
 
+# Paper bots run side by side, each with its own virtual ₹5,000 ledger. Settings left out come from
+# `universe` and `strategy` above.
+paper_bots:
+  - id: rotation8
+    name: "8 ETFs, monthly, top 2"
+    ledger: state/ledger.json
+  - id: core3q
+    name: "Core 3, quarterly, top 1"
+    ledger: state/ledger_core3q.json
+    universe: [NIFTYBEES.NS, JUNIORBEES.NS, GOLDBEES.NS]
+    strategy: {rebalance: quarterly, top_n: 1, trend_sma_days: 0}
+
 strategy:
   lookbacks_days: [63, 126]   # ~3 and ~6 months; score = average total return
   trend_sma_days: 200         # only hold assets trading above their 200-day average
@@ -29,6 +41,11 @@ cash:
 costs:
   broker: zerodha_delivery
   slippage_pct: 0.10          # assumed spread + impact per side, percent of order value
+
+# Capital gains tax estimate (see src/indiabot/tax.py). Reports show results with and without it.
+tax:
+  enabled: false        # the main backtest curve is pre-tax; after-tax figures are computed separately
+  slab_rate: 0.30       # your income-tax slab, for short-term gains on gold and international ETFs
 
 backtest:
   start: "2015-01-01"

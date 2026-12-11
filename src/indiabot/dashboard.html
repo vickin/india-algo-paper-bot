@@ -72,7 +72,7 @@ summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
   <h2>Paper portfolio</h2>
   <div id="paper"></div>
 
-  <h2>Backtest</h2>
+  <h2>Backtest of the original bot (8 ETFs, monthly, top 2)</h2>
   <div id="backtest"></div>
 
   <p class="foot">Charges use Zerodha delivery rates with 0.1% assumed slippage per side. Past results do not predict
@@ -217,9 +217,26 @@ function rankingTable(rows) {
 }
 
 function renderPaper(root) {
-  const P = DATA.paper;
-  if (!P || !P.curve.length) {
-    root.append(el("div", {class: "card empty"}, "The paper bot hasn't run yet. It runs at 5 PM IST on weekdays and starts with a virtual ₹5,000."));
+  const bots = DATA.papers || [];
+  if (bots.length > 1 && bots.some(P => P.curve && P.curve.length)) {
+    root.append(el("div", {class: "card"}, el("h3", {}, "All paper bots"), table([
+      {label: "Bot", get: P => P.name},
+      {label: "Value", num: 1, get: P => P.curve && P.curve.length ? inr(P.curve[P.curve.length - 1].a) : "—"},
+      {label: "Since start", num: 1, get: P => P.curve && P.curve.length ? pct(P.curve[P.curve.length - 1].a / P.capital - 1) : "—"},
+      {label: "Same money in Nifty", num: 1, get: P => P.curve && P.curve.length ? inr(P.curve[P.curve.length - 1].b) : "—"},
+      {label: "Trades", num: 1, get: P => P.trades ? P.trades.length : 0},
+      {label: "Started", get: P => P.started ? fmtDate(P.started) : "tonight"}], bots)));
+  }
+  for (const P of bots) {
+    root.append(el("h3", {style: "margin:24px 0 4px;color:var(--text-primary);font-size:15px"}, P.name));
+    root.append(el("p", {class: "sub"}, P.rule));
+    renderBot(root, P);
+  }
+}
+
+function renderBot(root, P) {
+  if (!P.curve || !P.curve.length) {
+    root.append(el("div", {class: "card empty"}, "Not started yet. It runs at 5 PM IST on weekdays and starts with a virtual ₹5,000."));
     return;
   }
   const last = P.curve[P.curve.length - 1];
@@ -228,7 +245,8 @@ function renderPaper(root) {
     tile("Portfolio value", inr(last.a), `${pct(vsStart)} since ${fmtDate(P.started)}`),
     tile("Same money in Nifty ETF", inr(last.b), `${pct(bench)} since start`),
     tile("Bot minus Nifty", (last.a >= last.b ? "+" : "") + inr(last.a - last.b), last.a >= last.b ? "the bot is ahead" : "the bot is behind"),
-    tile("Charges paid", inr(P.costs, 2), `${P.trades.length} paper trades, ${P.curve.length} trading days`)));
+    tile("Charges paid", inr(P.costs, 2), `${P.trades.length} paper trades, ${P.curve.length} trading days`),
+    tile(`Est. tax, ${P.fy_label}`, inr(P.tax_fy), `on ${inr(P.realized_fy)} of booked gains`)));
 
   const chartCard = el("div", {class: "card"}, el("h3", {}, "Paper portfolio vs Nifty ETF"));
   chartCard.append(P.curve.length >= 2 ? lineChart(P.curve, "Bot", "Nifty ETF")
@@ -241,16 +259,18 @@ function renderPaper(root) {
       [...P.holdings, {ticker: "Cash left over", units: "", price: null, value: P.cash}]),
     el("p", {class: "muted"}, P.pending
       ? `Order waiting for the next close: ${Object.entries(P.pending.weights).map(([t, w]) => `${name(t)} ${Math.round(w * 100)}%`).join(", ")}`
-      : "No order waiting. The next decision is at the month-end close."));
+      : "No order waiting until the next decision date."));
   const picks = el("div", {class: "card"}, el("h3", {}, `Latest ranking${P.asof ? ", " + fmtDate(P.asof) : ""}`),
-    rankingTable(P.ranking), el("p", {class: "muted"}, "The bot holds the top 2 that can be picked, decided at each month-end close."));
+    rankingTable(P.ranking));
   root.append(el("div", {class: "grid2"}, hold, picks));
 
-  root.append(el("div", {class: "card"}, el("h3", {}, "Trade log"), P.trades.length ? table([
+  const log = el("details", {class: "card"}, el("summary", {}, `Trade log (${P.trades.length})`), P.trades.length ? table([
     {label: "Date", get: t => fmtDate(t.date)}, {label: "Side", get: t => t.side === "buy" ? "Buy" : "Sell"},
     {label: "ETF", get: t => name(t.ticker)}, {label: "Units", num: 1, get: t => t.qty},
     {label: "Price", num: 1, get: t => inr(t.price, 2)}, {label: "Value", num: 1, get: t => inr(t.value, 2)},
-    {label: "Charges", num: 1, get: t => inr(t.charges, 2)}], P.trades) : el("div", {class: "empty"}, "No trades yet.")));
+    {label: "Charges", num: 1, get: t => inr(t.charges, 2)}], P.trades) : el("div", {class: "empty"}, "No trades yet."));
+  log.open = true;
+  root.append(log);
 }
 
 function renderBacktest(root) {
@@ -277,7 +297,11 @@ function renderBacktest(root) {
       ["Volatility", pctPlain(s.volatility), pctPlain(b.volatility)],
       ["Sharpe (6% risk-free)", s.sharpe.toFixed(2), b.sharpe.toFixed(2)],
       ["Trades", B.trades, 1],
-      ["Charges paid", inr(B.costs_paid), "—"]]),
+      ["Charges paid", inr(B.costs_paid), "—"],
+      ...(B.after_tax ? [
+        ["Tax paid along the way (est.)", inr(B.after_tax.taxes_paid), "₹0"],
+        ["Value after selling and tax", inr(B.after_tax.strategy_value), inr(B.after_tax.benchmark_value)],
+        ["Yearly return after tax", pctPlain(B.after_tax.strategy_cagr), pctPlain(B.after_tax.benchmark_cagr)]] : [])]),
     el("h3", {style: "margin-top:16px"}, "Same bot with more money"),
     table([{label: "Starting capital", get: r => inr(r.capital)}, {label: "Yearly return", num: 1, get: r => pctPlain(r.cagr)},
            {label: "Charges paid", num: 1, get: r => inr(r.costs)}], B.scale));

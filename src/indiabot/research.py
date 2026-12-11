@@ -21,7 +21,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from .backtest import buy_and_hold, run
+from .backtest import after_tax, buy_and_hold, run
 from .common import ROOT, load_config, metrics
 from .costs import DP_PER_SELL
 
@@ -85,17 +85,24 @@ def study(base, prices):
         curves[label] = (eq, len(pf.trades), pf.costs_paid)
     bench = buy_and_hold(base, prices, cap).reindex(next(iter(curves.values()))[0].index).ffill()
 
+    def test_after_tax(c):
+        c = copy.deepcopy(c)
+        c["backtest"]["start"] = f"{SPLIT_YEAR}-01-01"
+        return after_tax(c, prices, cap)
+
+    vmap = dict(variants())
     rows = []
     for label, (eq, n, cost) in curves.items():
         tr, te = period(eq, 2015, SPLIT_YEAR - 1), period(eq, SPLIT_YEAR)
+        at = test_after_tax(make_cfg(base, vmap[label]))
         rows.append({"variant": label, "train_sharpe": sharpe(tr), "train_cagr": cagr(tr),
-                     "test_sharpe": sharpe(te), "test_cagr": cagr(te),
+                     "test_sharpe": sharpe(te), "test_cagr": cagr(te), "test_cagr_after_tax": at["strategy_cagr"],
                      "full_cagr": cagr(eq), "max_dd": float((eq / eq.cummax() - 1).min()),
                      "trades": n, "costs": cost})
     table = pd.DataFrame(rows).sort_values("train_sharpe", ascending=False).reset_index(drop=True)
     btr, bte = period(bench, 2015, SPLIT_YEAR - 1), period(bench, SPLIT_YEAR)
     bench_row = {"train_sharpe": sharpe(btr), "train_cagr": cagr(btr), "test_sharpe": sharpe(bte),
-                 "test_cagr": cagr(bte), "full_cagr": cagr(bench), "max_dd": float((bench / bench.cummax() - 1).min())}
+                 "test_cagr": cagr(bte), "test_cagr_after_tax": test_after_tax(base)["benchmark_cagr"], "full_cagr": cagr(bench), "max_dd": float((bench / bench.cummax() - 1).min())}
 
     # Walk-forward
     yr = pd.DataFrame({k: year_returns(v[0]) for k, v in curves.items()})
@@ -134,10 +141,15 @@ def write(base, prices):
         "",
         f"Best variant on 2015–2020 by Sharpe: **{best['variant']}**.",
         "",
-        f"| | Train CAGR | Train Sharpe | Test CAGR ({yrs}) | Test Sharpe |",
-        "|---|---|---|---|---|",
-        f"| Chosen variant | {pct(best['train_cagr'])} | {best['train_sharpe']:.2f} | {pct(best['test_cagr'])} | {best['test_sharpe']:.2f} |",
-        f"| Nifty ETF hold | {pct(b['train_cagr'])} | {b['train_sharpe']:.2f} | {pct(b['test_cagr'])} | {b['test_sharpe']:.2f} |",
+        f"| | Train CAGR | Train Sharpe | Test CAGR ({yrs}) | Test CAGR after tax | Test Sharpe |",
+        "|---|---|---|---|---|---|",
+        f"| Chosen variant | {pct(best['train_cagr'])} | {best['train_sharpe']:.2f} | {pct(best['test_cagr'])} | "
+        f"{pct(best['test_cagr_after_tax'])} | {best['test_sharpe']:.2f} |",
+        f"| Nifty ETF hold | {pct(b['train_cagr'])} | {b['train_sharpe']:.2f} | {pct(b['test_cagr'])} | "
+        f"{pct(b['test_cagr_after_tax'])} | {b['test_sharpe']:.2f} |",
+        "",
+        f"After tax: ₹{base['capital']:,} invested on 1 Jan {SPLIT_YEAR}, tax paid each April, everything sold at the "
+        f"end and taxed. Slab rate {base.get('tax', {}).get('slab_rate', 0.30):.0%} for short-term gold and international gains.",
         "",
         f"{beat} of {n} variants beat holding Nifty in the test years. With this many variants, a few would beat it "
         "by luck alone, so the chosen variant's result is the honest one.",
@@ -153,11 +165,13 @@ def write(base, prices):
         "",
         "Sorted by Sharpe on 2015–2020 (the only thing used to choose).",
         "",
-        "| Variant | Train Sharpe | Train CAGR | Test CAGR | Full CAGR | Worst fall | Trades | Charges |",
-        "|---|---|---|---|---|---|---|---|",
-        *[f"| {r.variant} | {r.train_sharpe:.2f} | {pct(r.train_cagr)} | {pct(r.test_cagr)} | {pct(r.full_cagr)} | "
+        "| Variant | Train Sharpe | Train CAGR | Test CAGR | Test after tax | Full CAGR | Worst fall | Trades | Charges |",
+        "|---|---|---|---|---|---|---|---|---|",
+        *[f"| {r.variant} | {r.train_sharpe:.2f} | {pct(r.train_cagr)} | {pct(r.test_cagr)} | "
+          f"{pct(r.test_cagr_after_tax)} | {pct(r.full_cagr)} | "
           f"{pct(r.max_dd)} | {r.trades} | ₹{r.costs:,.0f} |" for _, r in table.iterrows()],
         f"| **Nifty ETF hold** | {b['train_sharpe']:.2f} | {pct(b['train_cagr'])} | {pct(b['test_cagr'])} | "
+        f"{pct(b['test_cagr_after_tax'])} | "
         f"{pct(b['full_cagr'])} | {pct(b['max_dd'])} | 1 | — |",
         "",
         "Caveats: the ETF list itself was chosen in 2026, which flatters every variant a little. Taxes are not included.",
