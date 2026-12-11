@@ -6,7 +6,7 @@
 
 | | Strategy | Nifty ETF buy and hold |
 |---|---|---|
-| End value | ₹13,031 | ₹17,484 |
+| End value | ₹13,032 | ₹17,492 |
 | CAGR | 8.4% | 11.1% |
 | Max drawdown | -44.9% | -36.1% |
 | Volatility | 18.2% | 14.6% |
@@ -14,7 +14,7 @@
 | Trades | 146 | 1 |
 | Costs paid | ₹1,623 | — |
 | Tax paid along the way (est.) | ₹1,158 | ₹0 |
-| Value after selling everything and paying tax | ₹10,449 | ₹17,450 |
+| Value after selling everything and paying tax | ₹10,449 | ₹17,459 |
 | CAGR after tax | 6.4% | 11.0% |
 
 Tax estimate: today's rules for every year, slab rate 30% for short-term gold and international ETF gains, tax paid from cash each April. Cess, surcharge and other income ignored.
@@ -56,7 +56,7 @@ Tax estimate: today's rules for every year, slab rate 30% for short-term gold an
 | JUNIORBEES.NS | 2.9% | yes | yes |
 | CPSEETF.NS | -4.4% | no | no |
 | MON100.NS | -10.8% | no | no |
-| GOLDBEES.NS | -17.6% | no | no |
+| GOLDBEES.NS | -17.1% | no | no |
 
 ## Caveats
 
