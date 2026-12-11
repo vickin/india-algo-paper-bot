@@ -126,3 +126,14 @@ def test_dashboard_builds_without_ledger(tmp_path):
     out = dashboard.build(tmp_path)
     html = out.read_text()
     assert "/*__DATA__*/null" not in html and "const DATA = {" in html
+
+
+def test_quarterly_trades_less_and_filter_off_runs():
+    c = cfg()
+    px = synthetic()
+    _, monthly, _ = run(c, px, 5000)
+    c["strategy"]["rebalance"] = "quarterly"
+    c["strategy"]["trend_sma_days"] = 0
+    _, quarterly, _ = run(c, px, 5000)
+    assert len(quarterly.trades) < len(monthly.trades)
+    assert {t["date"][5:7] for t in quarterly.trades[2:]} <= {"01", "04", "07", "10"}

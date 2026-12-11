@@ -22,6 +22,7 @@ class Params:
     top_n: int = 2
     hold_buffer: int = 1
     min_history_days: int = 200
+    rebalance: str = "monthly"   # or "quarterly" (Mar, Jun, Sep, Dec month-ends)
 
     @classmethod
     def from_config(cls, cfg: dict) -> "Params":
@@ -41,8 +42,10 @@ def scores(prices: pd.DataFrame, asof, p: Params) -> pd.DataFrame:
         last = s.iloc[-1]
         rets = [last / s.iloc[-1 - lb] - 1 for lb in p.lookbacks_days]
         score = sum(rets) / len(rets)
-        sma = s.iloc[-p.trend_sma_days:].mean()
-        above = bool(last > sma)
+        if p.trend_sma_days > 0:
+            above = bool(last > s.iloc[-p.trend_sma_days:].mean())
+        else:  # trend filter off
+            above = True
         rows.append({"ticker": t, "score": score, "above_trend": above, "eligible": above and score > 0})
     df = pd.DataFrame(rows).set_index("ticker")
     df["rank"] = df["score"].where(df["eligible"]).rank(ascending=False, method="first")

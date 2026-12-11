@@ -17,7 +17,10 @@ from .strategy import Params, scores, target_weights
 
 
 def run(cfg: dict, prices: pd.DataFrame, capital: float):
-    """Returns (equity series, portfolio, list of rebalance records)."""
+    """Returns (equity series, portfolio, list of rebalance records).
+
+    Only the tickers in cfg["universe"] are traded."""
+    prices = prices[[t for t in cfg["universe"]]]
     p = Params.from_config(cfg["strategy"])
     slip = cfg["costs"]["slippage_pct"]
     k = kinds(cfg)
@@ -28,6 +31,8 @@ def run(cfg: dict, prices: pd.DataFrame, capital: float):
     end = pd.Timestamp(cfg["backtest"]["end"]) if cfg["backtest"].get("end") else px.index[-1]
     days = px.loc[start:end].index
     signals = set(month_end_signal_dates(px.index))
+    if p.rebalance == "quarterly":
+        signals = {d for d in signals if d.month in (3, 6, 9, 12)}
 
     pf = Portfolio(cash=capital)
     equity, log = {}, []
