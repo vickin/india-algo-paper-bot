@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper bot dashboard</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
+  --series-1: #257de0; --series-2: #f47230;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626;
+    --series-1: #338ced; --series-2: #e76624;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px 16px 48px; }
+main { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 32px 0 12px; }
+h3 { font-size: 14px; margin: 0 0 10px; color: var(--text-secondary); font-weight: 600; }
+.sub { color: var(--text-secondary); margin: 0; }
+.badge { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px;
+  font-size: 12px; color: var(--text-secondary); margin-left: 8px; vertical-align: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+.tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 24px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tile .note { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.card { margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; }
+.scroll { overflow-x: auto; max-height: 420px; overflow-y: auto; }
+.muted { color: var(--text-secondary); }
+.empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
+.legend { display: flex; gap: 18px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 2px; vertical-align: middle;
+  margin-right: 6px; background: var(--k); border-radius: 1px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--text-secondary); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  display: none; min-width: 150px; z-index: 2; }
+.tip .d { color: var(--text-secondary); margin-bottom: 4px; }
+.tip .row { display: flex; align-items: center; gap: 8px; }
+.tip .row i { width: 12px; height: 2px; background: var(--k); display: inline-block; }
+.tip .row b { font-variant-numeric: tabular-nums; }
+.tip .row span { color: var(--text-secondary); }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
+.foot { color: var(--text-secondary); font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <h1>NSE ETF momentum bot <span class="badge">Paper trading, no real orders</span></h1>
+  <p class="sub" id="built"></p>
+
+  <h2>Paper portfolio</h2>
+  <div id="paper"></div>
+
+  <h2>Backtest</h2>
+  <div id="backtest"></div>
+
+  <p class="foot">Charges use Zerodha delivery rates with 0.1% assumed slippage per side. Past results do not predict
+    future ones. Not financial advice.</p>
+</main>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+
+const inr = (v, d = 0) => v == null || v === "" ? "—" : (v < 0 ? "−" : "") + "₹" + Math.abs(Number(v)).toLocaleString("en-IN", {maximumFractionDigits: d, minimumFractionDigits: d});
+const pct = (v, d = 1) => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(d) + "%";
+const pctPlain = (v, d = 1) => v == null ? "—" : (v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(d) + "%";
+const fmtDate = s => new Date(s + "T00:00:00").toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"});
+const name = t => (DATA.names && DATA.names[t]) || t;
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+
+function tile(label, value, note) {
+  return el("div", {class: "tile"}, el("div", {class: "label"}, label), el("div", {class: "value"}, value),
+    note ? el("div", {class: "note"}, note) : null);
+}
+
+function table(cols, rows) {
+  const t = el("table");
+  t.append(el("thead", {}, el("tr", {}, ...cols.map(c => el("th", {class: c.num ? "num" : ""}, c.label)))));
+  const tb = el("tbody");
+  for (const r of rows) tb.append(el("tr", {}, ...cols.map(c => el("td", {class: c.num ? "num" : ""}, c.get(r)))));
+  t.append(tb);
+  return el("div", {class: "scroll"}, t);
+}
+
+// Two-line chart with one shared ₹ axis, end labels, legend and a crosshair tooltip.
+function lineChart(points, labelA, labelB) {
+  const W = 900, H = 320, m = {l: 64, r: 118, t: 12, b: 28};
+  const wrap = el("div", {class: "chart"});
+  const legend = el("div", {class: "legend"},
+    el("span", {style: "--k: var(--series-1)"}, labelA), el("span", {style: "--k: var(--series-2)"}, labelB));
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `${labelA} and ${labelB}, value over time`);
+  const S = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  const xs = points.map(p => new Date(p.date + "T00:00:00").getTime());
+  const vals = points.flatMap(p => [p.a, p.b]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.08 || hi * 0.02 || 1; lo -= pad; hi += pad;
+  const x0 = xs[0], x1 = xs[xs.length - 1] === x0 ? x0 + 864e5 : xs[xs.length - 1];
+  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+
+  // Grid and y ticks
+  const step = niceStep((hi - lo) / 4);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    svg.append(S("line", {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: "var(--grid)", "stroke-width": 1}));
+    const t = S("text", {x: m.l - 8, y: Y(v) + 4, "text-anchor": "end"}); t.textContent = inr(v); svg.append(t);
+  }
+  // X ticks: years for long ranges, else dates
+  const spanDays = (x1 - x0) / 864e5;
+  const ticks = [];
+  if (spanDays > 500) {
+    for (let y = new Date(x0).getFullYear() + 1; y <= new Date(x1).getFullYear(); y++) ticks.push([new Date(y, 0, 1).getTime(), String(y)]);
+  } else {
+    const n = Math.min(points.length, 6);
+    for (let i = 0; i < n; i++) { const k = Math.round(i * (points.length - 1) / Math.max(n - 1, 1)); ticks.push([xs[k], fmtDate(points[k].date).replace(/ \d{4}$/, "")]); }
+  }
+  for (const [t, lab] of ticks) {
+    const e = S("text", {x: X(t), y: H - 8, "text-anchor": "middle"}); e.textContent = lab; svg.append(e);
+  }
+  svg.append(S("line", {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--border)"}));
+
+  const path = key => points.map((p, i) => (i ? "L" : "M") + X(xs[i]).toFixed(1) + "," + Y(p[key]).toFixed(1)).join("");
+  svg.append(S("path", {d: path("b"), fill: "none", stroke: "var(--series-2)", "stroke-width": 2, "stroke-linejoin": "round"}));
+  svg.append(S("path", {d: path("a"), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round"}));
+
+  // End labels, pushed apart if they would overlap
+  const last = points[points.length - 1];
+  let ya = Y(last.a), yb = Y(last.b);
+  if (Math.abs(ya - yb) < 28) { const mid = (ya + yb) / 2, s = ya <= yb ? -1 : 1; ya = mid + s * 14; yb = mid - s * 14; }
+  for (const [yv, lab, v] of [[ya, labelA, last.a], [yb, labelB, last.b]]) {
+    const t1 = S("text", {x: W - m.r + 8, y: yv - 2}); t1.textContent = inr(v); t1.style.fill = "var(--text-primary)"; t1.style.fontWeight = 600;
+    const t2 = S("text", {x: W - m.r + 8, y: yv + 11}); t2.textContent = lab;
+    svg.append(t1, t2);
+  }
+
+  // Crosshair + tooltip
+  const hair = S("line", {y1: m.t, y2: H - m.b, stroke: "var(--text-secondary)", "stroke-width": 1, opacity: 0});
+  const dotA = S("circle", {r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, opacity: 0});
+  const dotB = S("circle", {r: 4, fill: "var(--series-2)", stroke: "var(--surface-1)", "stroke-width": 2, opacity: 0});
+  svg.append(hair, dotB, dotA);
+  const hit = S("rect", {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent"});
+  svg.append(hit);
+  const tip = el("div", {class: "tip"});
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const sx = (ev.clientX - r.left) * W / r.width;
+    let i = 0, best = Infinity;
+    xs.forEach((t, k) => { const d = Math.abs(X(t) - sx); if (d < best) { best = d; i = k; } });
+    const p = points[i], px = X(xs[i]);
+    hair.setAttribute("x1", px); hair.setAttribute("x2", px); hair.setAttribute("opacity", .5);
+    dotA.setAttribute("cx", px); dotA.setAttribute("cy", Y(p.a)); dotA.setAttribute("opacity", 1);
+    dotB.setAttribute("cx", px); dotB.setAttribute("cy", Y(p.b)); dotB.setAttribute("opacity", 1);
+    tip.replaceChildren(el("div", {class: "d"}, fmtDate(p.date)),
+      el("div", {class: "row", style: "--k: var(--series-1)"}, el("i"), el("b", {}, inr(p.a)), el("span", {}, labelA)),
+      el("div", {class: "row", style: "--k: var(--series-2)"}, el("i"), el("b", {}, inr(p.b)), el("span", {}, labelB)));
+    tip.style.display = "block";
+    const left = px * r.width / W;
+    tip.style.left = Math.min(left + 14, r.width - tip.offsetWidth - 4) + "px";
+    tip.style.top = "36px";
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; [hair, dotA, dotB].forEach(e => e.setAttribute("opacity", 0)); });
+  wrap.append(legend, svg, tip);
+
+  const det = el("details", {}, el("summary", {}, "Show as table"),
+    table([{label: "Date", get: p => fmtDate(p.date)}, {label: labelA, num: 1, get: p => inr(p.a)}, {label: labelB, num: 1, get: p => inr(p.b)}],
+      points.slice().reverse()));
+  return el("div", {}, wrap, det);
+}
+
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const k of [1, 2, 2.5, 5, 10]) if (raw <= k * p) return k * p;
+  return 10 * p;
+}
+
+function rankingTable(rows) {
+  return table([
+    {label: "ETF", get: r => name(r.ticker)},
+    {label: "Score (3–6 mo)", num: 1, get: r => pct(r.score)},
+    {label: "Above 200-day avg", get: r => r.above_trend ? "Yes" : "No"},
+    {label: "Can be picked", get: r => r.eligible ? "Yes" : "No"},
+  ], rows);
+}
+
+function renderPaper(root) {
+  const P = DATA.paper;
+  if (!P || !P.curve.length) {
+    root.append(el("div", {class: "card empty"}, "The paper bot hasn't run yet. It runs at 5 PM IST on weekdays and starts with a virtual ₹5,000."));
+    return;
+  }
+  const last = P.curve[P.curve.length - 1];
+  const vsStart = last.a / P.capital - 1, bench = last.b / P.capital - 1;
+  root.append(el("div", {class: "tiles"},
+    tile("Portfolio value", inr(last.a), `${pct(vsStart)} since ${fmtDate(P.started)}`),
+    tile("Same money in Nifty ETF", inr(last.b), `${pct(bench)} since start`),
+    tile("Bot minus Nifty", (last.a >= last.b ? "+" : "") + inr(last.a - last.b), last.a >= last.b ? "the bot is ahead" : "the bot is behind"),
+    tile("Charges paid", inr(P.costs, 2), `${P.trades.length} paper trades, ${P.curve.length} trading days`)));
+
+  const chartCard = el("div", {class: "card"}, el("h3", {}, "Paper portfolio vs Nifty ETF"));
+  chartCard.append(P.curve.length >= 2 ? lineChart(P.curve, "Bot", "Nifty ETF")
+    : el("div", {class: "empty"}, `Day one (${fmtDate(last.date)}). The chart appears after the second trading day.`));
+  root.append(chartCard);
+
+  const hold = el("div", {class: "card"}, el("h3", {}, "Holdings"),
+    table([{label: "ETF", get: h => name(h.ticker)}, {label: "Units", num: 1, get: h => h.units},
+           {label: "Price", num: 1, get: h => inr(h.price, 2)}, {label: "Value", num: 1, get: h => inr(h.value)}],
+      [...P.holdings, {ticker: "Cash left over", units: "", price: null, value: P.cash}]),
+    el("p", {class: "muted"}, P.pending
+      ? `Order waiting for the next close: ${Object.entries(P.pending.weights).map(([t, w]) => `${name(t)} ${Math.round(w * 100)}%`).join(", ")}`
+      : "No order waiting. The next decision is at the month-end close."));
+  const picks = el("div", {class: "card"}, el("h3", {}, `Latest ranking${P.asof ? ", " + fmtDate(P.asof) : ""}`),
+    rankingTable(P.ranking), el("p", {class: "muted"}, "The bot holds the top 2 that can be picked, decided at each month-end close."));
+  root.append(el("div", {class: "grid2"}, hold, picks));
+
+  root.append(el("div", {class: "card"}, el("h3", {}, "Trade log"), P.trades.length ? table([
+    {label: "Date", get: t => fmtDate(t.date)}, {label: "Side", get: t => t.side === "buy" ? "Buy" : "Sell"},
+    {label: "ETF", get: t => name(t.ticker)}, {label: "Units", num: 1, get: t => t.qty},
+    {label: "Price", num: 1, get: t => inr(t.price, 2)}, {label: "Value", num: 1, get: t => inr(t.value, 2)},
+    {label: "Charges", num: 1, get: t => inr(t.charges, 2)}], P.trades) : el("div", {class: "empty"}, "No trades yet.")));
+}
+
+function renderBacktest(root) {
+  const B = DATA.backtest;
+  if (!B) { root.append(el("div", {class: "card empty"}, "No backtest yet.")); return; }
+  const s = B.strategy, b = B.benchmark;
+  root.append(el("div", {class: "tiles"},
+    tile("Bot, end value", inr(s.end_value), `from ${inr(B.capital)} in ${s.start.slice(0, 4)}`),
+    tile("Nifty ETF, end value", inr(b.end_value), "bought once and held"),
+    tile("Bot yearly return", pctPlain(s.cagr), `Nifty ${pctPlain(b.cagr)}`),
+    tile("Worst fall", pctPlain(s.max_drawdown), `Nifty ${pctPlain(b.max_drawdown)}`)));
+  if (DATA.backtest_curve.length > 1) {
+    root.append(el("div", {class: "card"}, el("h3", {}, `${inr(B.capital)} invested, after all charges (weekly)`),
+      lineChart(DATA.backtest_curve, "Bot", "Nifty ETF")));
+  }
+  const yearly = el("div", {class: "card"}, el("h3", {}, "Calendar-year returns"),
+    table([{label: "Year", get: r => r.year}, {label: "Bot", num: 1, get: r => pct(r.strategy)},
+           {label: "Nifty ETF", num: 1, get: r => pct(r.benchmark)},
+           {label: "Bot better?", get: r => r.strategy > r.benchmark ? "Yes" : "No"}], B.yearly));
+  const stats = el("div", {class: "card"}, el("h3", {}, "Details"),
+    table([{label: "", get: r => r[0]}, {label: "Bot", num: 1, get: r => r[1]}, {label: "Nifty ETF", num: 1, get: r => r[2]}], [
+      ["Yearly return", pctPlain(s.cagr), pctPlain(b.cagr)],
+      ["Worst fall", pctPlain(s.max_drawdown), pctPlain(b.max_drawdown)],
+      ["Volatility", pctPlain(s.volatility), pctPlain(b.volatility)],
+      ["Sharpe (6% risk-free)", s.sharpe.toFixed(2), b.sharpe.toFixed(2)],
+      ["Trades", B.trades, 1],
+      ["Charges paid", inr(B.costs_paid), "—"]]),
+    el("h3", {style: "margin-top:16px"}, "Same bot with more money"),
+    table([{label: "Starting capital", get: r => inr(r.capital)}, {label: "Yearly return", num: 1, get: r => pctPlain(r.cagr)},
+           {label: "Charges paid", num: 1, get: r => inr(r.costs)}], B.scale));
+  root.append(el("div", {class: "grid2"}, yearly, stats));
+}
+
+document.getElementById("built").textContent = `Updated ${DATA.built}. Prices from Yahoo Finance, daily closes.`;
+renderPaper(document.getElementById("paper"));
+renderBacktest(document.getElementById("backtest"));
+</script>
+</body>
+</html>

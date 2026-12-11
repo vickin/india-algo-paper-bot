@@ -36,6 +36,16 @@ In GitHub Actions, `.github/workflows/paper.yml` runs it at 5 PM IST on weekdays
 `reports/weekly.md` on Fridays. For Telegram messages, add repository secrets `TELEGRAM_BOT_TOKEN` and
 `TELEGRAM_CHAT_ID`.
 
+## Dashboard
+
+`indiabot.dashboard` builds `site/index.html`: the paper portfolio against the Nifty ETF, holdings, the latest
+ranking, the trade log and the backtest. The Dashboard workflow publishes it to GitHub Pages after every paper
+or backtest run (turn on Settings → Pages → Source: GitHub Actions once). To view it locally:
+
+```bash
+PYTHONPATH=src python -m indiabot.dashboard && open site/index.html
+```
+
 ## Files
 
 | Path | What |
@@ -46,6 +56,7 @@ In GitHub Actions, `.github/workflows/paper.yml` runs it at 5 PM IST on weekdays
 | `src/indiabot/portfolio.py` | whole-unit portfolio shared by backtest and paper bot |
 | `src/indiabot/backtest.py` | backtest and report |
 | `src/indiabot/paper.py` | daily paper bot, weekly summary, Telegram |
+| `src/indiabot/dashboard.py` | builds the dashboard page |
 
 ## Not included yet
 

@@ -1,0 +1,35 @@
+name: Dashboard
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Paper bot, Backtest]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["src/indiabot/dashboard*"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: PYTHONPATH=src python -m indiabot.dashboard
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

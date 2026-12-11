@@ -133,6 +133,15 @@ def report(cfg, prices) -> str:
     pd.DataFrame({"strategy": eq, "nifty_hold": bh}).to_csv(out / "backtest_equity.csv")
     pd.DataFrame(pf.trades).to_csv(out / "backtest_trades.csv", index=False)
     (out / "backtest_rebalances.json").write_text(json.dumps(log, indent=1, default=str))
+    summary = {
+        "capital": cap, "strategy": m, "benchmark": mb, "trades": len(pf.trades), "costs_paid": pf.costs_paid,
+        "yearly": [{"year": int(y), "strategy": r["Strategy"], "benchmark": r["Nifty ETF hold"]} for y, r in yr.iterrows()],
+        "scale": [{"capital": c, "cagr": g, "costs": cost, "trades": n} for c, g, cost, n in scale],
+        "signal": [{"ticker": t, "score": None if pd.isna(r["score"]) else r["score"],
+                    "above_trend": bool(r["above_trend"]), "eligible": bool(r["eligible"])} for t, r in sc.iterrows()],
+        "signal_date": str(prices.index[-1].date()),
+    }
+    (out / "backtest_summary.json").write_text(json.dumps(summary, indent=1, default=float))
     try:
         import matplotlib
         matplotlib.use("Agg")

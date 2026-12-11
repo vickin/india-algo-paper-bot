@@ -139,6 +139,23 @@ def summary(cfg, prices, state) -> str:
     return "\n".join(lines) + "\n"
 
 
+def latest_snapshot(cfg, prices, state) -> dict:
+    """Prices and ranking at the latest close, for the dashboard."""
+    px = prices.ffill()
+    d = px.index[-1]
+    sc = scores(px, d, Params.from_config(cfg["strategy"]))
+    last = {t: float(v) for t, v in px.iloc[-1].items() if pd.notna(v)}
+    last[CASH] = _cash_price(cfg, state["started"], d)
+    return {
+        "date": str(d.date()),
+        "prices": last,
+        "ranking": [{"ticker": t, "name": cfg["universe"].get(t, {}).get("name", t),
+                     "score": None if pd.isna(r["score"]) else float(r["score"]),
+                     "above_trend": bool(r["above_trend"]), "eligible": bool(r["eligible"])}
+                    for t, r in sc.iterrows()],
+    }
+
+
 def drop_unfinished_day(prices: pd.DataFrame, now=None) -> pd.DataFrame:
     """Yahoo shows today's bar while the market is open. Ignore it until 3:45 PM IST."""
     now = now or pd.Timestamp.now(tz="Asia/Kolkata")
@@ -167,6 +184,7 @@ def main():
     prices = drop_unfinished_day(prices)
     state = load_state(cfg, prices.index[-1])
     notes = step(cfg, prices, state)
+    state["latest"] = latest_snapshot(cfg, prices, state)
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1))
     for n in notes:

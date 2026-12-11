@@ -119,3 +119,10 @@ def test_intraday_bar_ignored_before_close():
     evening = pd.Timestamp("2026-12-11 17:00", tz="Asia/Kolkata")
     assert len(paper.drop_unfinished_day(px, noon)) == 2
     assert len(paper.drop_unfinished_day(px, evening)) == 3
+
+
+def test_dashboard_builds_without_ledger(tmp_path):
+    from indiabot import dashboard
+    out = dashboard.build(tmp_path)
+    html = out.read_text()
+    assert "/*__DATA__*/null" not in html and "const DATA = {" in html
