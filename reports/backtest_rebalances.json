@@ -1,0 +1,1728 @@
+[
+ {
+  "date": "2015-01-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 13,
+   "PSUBNKBEES.NS": 53
+  },
+  "value": 4994.12
+ },
+ {
+  "date": "2015-02-02",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 13,
+   "PSUBNKBEES.NS": 53
+  },
+  "value": 5030.26
+ },
+ {
+  "date": "2015-03-02",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 13,
+   "JUNIORBEES.NS": 11
+  },
+  "value": 4819.92
+ },
+ {
+  "date": "2015-04-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 13,
+   "JUNIORBEES.NS": 11
+  },
+  "value": 4596.81
+ },
+ {
+  "date": "2015-05-04",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 13,
+   "JUNIORBEES.NS": 11
+  },
+  "value": 4574.44
+ },
+ {
+  "date": "2015-06-01",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 11,
+   "MON100.NS": 81
+  },
+  "value": 4605.72
+ },
+ {
+  "date": "2015-07-01",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 11,
+   "MON100.NS": 81
+  },
+  "value": 4580.64
+ },
+ {
+  "date": "2015-08-03",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 11,
+   "MON100.NS": 81
+  },
+  "value": 4702.06
+ },
+ {
+  "date": "2015-09-01",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 11,
+   "CASH": 2
+  },
+  "value": 4563.45
+ },
+ {
+  "date": "2015-10-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "CASH": 2,
+   "MON100.NS": 80
+  },
+  "value": 4543.42
+ },
+ {
+  "date": "2015-11-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 80,
+   "GOLDBEES.NS": 93
+  },
+  "value": 4679.06
+ },
+ {
+  "date": "2015-12-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 80,
+   "CASH": 2
+  },
+  "value": 4536.17
+ },
+ {
+  "date": "2016-01-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 80,
+   "JUNIORBEES.NS": 10
+  },
+  "value": 4544.76
+ },
+ {
+  "date": "2016-02-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 69,
+   "GOLDBEES.NS": 94
+  },
+  "value": 4584.61
+ },
+ {
+  "date": "2016-03-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 94,
+   "CASH": 1
+  },
+  "value": 4494.38
+ },
+ {
+  "date": "2016-04-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 94,
+   "MON100.NS": 67
+  },
+  "value": 4412.55
+ },
+ {
+  "date": "2016-05-02",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 94,
+   "MON100.NS": 67
+  },
+  "value": 4590.34
+ },
+ {
+  "date": "2016-06-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "NIFTYBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 12,
+   "NIFTYBEES.NS": 27
+  },
+  "value": 4436.02
+ },
+ {
+  "date": "2016-07-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "NIFTYBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 12,
+   "NIFTYBEES.NS": 27
+  },
+  "value": 4562.5
+ },
+ {
+  "date": "2016-08-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 12,
+   "PSUBNKBEES.NS": 75
+  },
+  "value": 4736.3
+ },
+ {
+  "date": "2016-09-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 12,
+   "PSUBNKBEES.NS": 75
+  },
+  "value": 5069.34
+ },
+ {
+  "date": "2016-10-03",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 75,
+   "JUNIORBEES.NS": 10
+  },
+  "value": 5129.56
+ },
+ {
+  "date": "2016-11-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 75,
+   "JUNIORBEES.NS": 10
+  },
+  "value": 5138.78
+ },
+ {
+  "date": "2016-12-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 75,
+   "MON100.NS": 62
+  },
+  "value": 4905.47
+ },
+ {
+  "date": "2017-01-02",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 75,
+   "MON100.NS": 62
+  },
+  "value": 4687.78
+ },
+ {
+  "date": "2017-02-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 75,
+   "MON100.NS": 62
+  },
+  "value": 5072.06
+ },
+ {
+  "date": "2017-03-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 62,
+   "CPSEETF.NS": 96
+  },
+  "value": 5385.36
+ },
+ {
+  "date": "2017-04-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 62,
+   "CPSEETF.NS": 96
+  },
+  "value": 5256.93
+ },
+ {
+  "date": "2017-05-02",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 96,
+   "PSUBNKBEES.NS": 53
+  },
+  "value": 5112.28
+ },
+ {
+  "date": "2017-06-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 10,
+   "JUNIORBEES.NS": 9
+  },
+  "value": 4767.29
+ },
+ {
+  "date": "2017-07-03",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 10,
+   "JUNIORBEES.NS": 9
+  },
+  "value": 4812.85
+ },
+ {
+  "date": "2017-08-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 10,
+   "MON100.NS": 57
+  },
+  "value": 5113.18
+ },
+ {
+  "date": "2017-09-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 10,
+   "JUNIORBEES.NS": 7
+  },
+  "value": 4650.59
+ },
+ {
+  "date": "2017-10-03",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 10,
+   "JUNIORBEES.NS": 7
+  },
+  "value": 4592.3
+ },
+ {
+  "date": "2017-11-01",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 7,
+   "CPSEETF.NS": 79
+  },
+  "value": 4853.32
+ },
+ {
+  "date": "2017-12-01",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 7,
+   "PSUBNKBEES.NS": 55
+  },
+  "value": 4673.55
+ },
+ {
+  "date": "2018-01-01",
+  "weights": {
+   "JUNIORBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "JUNIORBEES.NS": 7,
+   "PSUBNKBEES.NS": 55
+  },
+  "value": 4720.17
+ },
+ {
+  "date": "2018-02-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "CPSEETF.NS": 75
+  },
+  "value": 4590.28
+ },
+ {
+  "date": "2018-03-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "CPSEETF.NS": 75
+  },
+  "value": 4553.44
+ },
+ {
+  "date": "2018-04-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "GOLDBEES.NS": 76
+  },
+  "value": 4413.64
+ },
+ {
+  "date": "2018-05-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "GOLDBEES.NS": 76
+  },
+  "value": 4320.24
+ },
+ {
+  "date": "2018-06-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "GOLDBEES.NS": 76
+  },
+  "value": 4593.09
+ },
+ {
+  "date": "2018-07-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "BANKBEES.NS": 7
+  },
+  "value": 4576.72
+ },
+ {
+  "date": "2018-08-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 45,
+   "BANKBEES.NS": 7
+  },
+  "value": 4790.98
+ },
+ {
+  "date": "2018-09-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "NIFTYBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 39,
+   "NIFTYBEES.NS": 20
+  },
+  "value": 4989.3
+ },
+ {
+  "date": "2018-10-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "NIFTYBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 39,
+   "NIFTYBEES.NS": 20
+  },
+  "value": 4900.05
+ },
+ {
+  "date": "2018-11-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 39,
+   "GOLDBEES.NS": 79
+  },
+  "value": 4504.7
+ },
+ {
+  "date": "2018-12-03",
+  "weights": {
+   "CASH": 1.0
+  },
+  "holdings": {
+   "CASH": 3
+  },
+  "value": 4017.35
+ },
+ {
+  "date": "2019-01-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 57,
+   "BANKBEES.NS": 7
+  },
+  "value": 4010.89
+ },
+ {
+  "date": "2019-02-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 6,
+   "GOLDBEES.NS": 65
+  },
+  "value": 3822.24
+ },
+ {
+  "date": "2019-03-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 65,
+   "CASH": 1
+  },
+  "value": 3769.51
+ },
+ {
+  "date": "2019-04-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 5,
+   "PSUBNKBEES.NS": 49
+  },
+  "value": 3674.13
+ },
+ {
+  "date": "2019-05-02",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 5,
+   "CPSEETF.NS": 63
+  },
+  "value": 3453.57
+ },
+ {
+  "date": "2019-06-03",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 5,
+   "CPSEETF.NS": 63
+  },
+  "value": 3631.65
+ },
+ {
+  "date": "2019-07-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 5,
+   "CPSEETF.NS": 63
+  },
+  "value": 3578.2
+ },
+ {
+  "date": "2019-08-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 5,
+   "MON100.NS": 29
+  },
+  "value": 3146.05
+ },
+ {
+  "date": "2019-09-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3092.72
+ },
+ {
+  "date": "2019-10-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3000.32
+ },
+ {
+  "date": "2019-11-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3132.21
+ },
+ {
+  "date": "2019-12-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3178.29
+ },
+ {
+  "date": "2020-01-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3283.67
+ },
+ {
+  "date": "2020-02-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3416.56
+ },
+ {
+  "date": "2020-03-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3399.64
+ },
+ {
+  "date": "2020-04-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3297.88
+ },
+ {
+  "date": "2020-05-04",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3713.3
+ },
+ {
+  "date": "2020-06-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 3823.27
+ },
+ {
+  "date": "2020-07-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 4053.65
+ },
+ {
+  "date": "2020-08-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 29,
+   "GOLDBEES.NS": 43
+  },
+  "value": 4386.19
+ },
+ {
+  "date": "2020-09-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 25,
+   "GOLDBEES.NS": 43
+  },
+  "value": 4495.9
+ },
+ {
+  "date": "2020-10-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "NIFTYBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 25,
+   "NIFTYBEES.NS": 17
+  },
+  "value": 4297.43
+ },
+ {
+  "date": "2020-11-02",
+  "weights": {
+   "MON100.NS": 0.5,
+   "NIFTYBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 25,
+   "NIFTYBEES.NS": 17
+  },
+  "value": 4318.55
+ },
+ {
+  "date": "2020-12-01",
+  "weights": {
+   "NIFTYBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "NIFTYBEES.NS": 17,
+   "BANKBEES.NS": 7
+  },
+  "value": 4756.62
+ },
+ {
+  "date": "2021-01-01",
+  "weights": {
+   "NIFTYBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "NIFTYBEES.NS": 17,
+   "BANKBEES.NS": 7
+  },
+  "value": 5022.42
+ },
+ {
+  "date": "2021-02-01",
+  "weights": {
+   "NIFTYBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "NIFTYBEES.NS": 17,
+   "BANKBEES.NS": 7
+  },
+  "value": 5207.81
+ },
+ {
+  "date": "2021-03-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 7,
+   "PSUBNKBEES.NS": 105
+  },
+  "value": 5433.68
+ },
+ {
+  "date": "2021-04-01",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 7,
+   "PSUBNKBEES.NS": 105
+  },
+  "value": 5134.85
+ },
+ {
+  "date": "2021-05-03",
+  "weights": {
+   "BANKBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "BANKBEES.NS": 7,
+   "PSUBNKBEES.NS": 105
+  },
+  "value": 4844.7
+ },
+ {
+  "date": "2021-06-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 105,
+   "CPSEETF.NS": 107
+  },
+  "value": 5452.87
+ },
+ {
+  "date": "2021-07-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 105,
+   "CPSEETF.NS": 107
+  },
+  "value": 5710.5
+ },
+ {
+  "date": "2021-08-02",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 105,
+   "CPSEETF.NS": 107
+  },
+  "value": 5608.15
+ },
+ {
+  "date": "2021-09-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 78,
+   "MON100.NS": 24
+  },
+  "value": 5448.64
+ },
+ {
+  "date": "2021-10-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 78,
+   "CPSEETF.NS": 84
+  },
+  "value": 5345.31
+ },
+ {
+  "date": "2021-11-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 78,
+   "CPSEETF.NS": 84
+  },
+  "value": 5334.51
+ },
+ {
+  "date": "2021-12-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 78,
+   "CPSEETF.NS": 84
+  },
+  "value": 5332.41
+ },
+ {
+  "date": "2022-01-03",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 78,
+   "CPSEETF.NS": 84
+  },
+  "value": 5661.45
+ },
+ {
+  "date": "2022-02-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 78,
+   "CPSEETF.NS": 84
+  },
+  "value": 5585.49
+ },
+ {
+  "date": "2022-03-02",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "PSUBNKBEES.NS": 93
+  },
+  "value": 5476.79
+ },
+ {
+  "date": "2022-04-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "PSUBNKBEES.NS": 93
+  },
+  "value": 5770.7
+ },
+ {
+  "date": "2022-05-02",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "GOLDBEES.NS": 62
+  },
+  "value": 5764.49
+ },
+ {
+  "date": "2022-06-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "GOLDBEES.NS": 62
+  },
+  "value": 5681.13
+ },
+ {
+  "date": "2022-07-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "GOLDBEES.NS": 62
+  },
+  "value": 5440.05
+ },
+ {
+  "date": "2022-08-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "GOLDBEES.NS": 62
+  },
+  "value": 5690.93
+ },
+ {
+  "date": "2022-09-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 84,
+   "PSUBNKBEES.NS": 80
+  },
+  "value": 5789.55
+ },
+ {
+  "date": "2022-10-03",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 80,
+   "BANKBEES.NS": 7
+  },
+  "value": 5523.52
+ },
+ {
+  "date": "2022-11-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 80,
+   "BANKBEES.NS": 7
+  },
+  "value": 6213.76
+ },
+ {
+  "date": "2022-12-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 80,
+   "BANKBEES.NS": 7
+  },
+  "value": 6908.06
+ },
+ {
+  "date": "2023-01-02",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 80,
+   "BANKBEES.NS": 7
+  },
+  "value": 7156.22
+ },
+ {
+  "date": "2023-02-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 80,
+   "GOLDBEES.NS": 62
+  },
+  "value": 6451.71
+ },
+ {
+  "date": "2023-03-01",
+  "weights": {
+   "PSUBNKBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "PSUBNKBEES.NS": 80,
+   "GOLDBEES.NS": 62
+  },
+  "value": 6323.63
+ },
+ {
+  "date": "2023-04-03",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 62,
+   "MON100.NS": 31
+  },
+  "value": 6470.42
+ },
+ {
+  "date": "2023-05-02",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 62,
+   "MON100.NS": 31
+  },
+  "value": 6515.37
+ },
+ {
+  "date": "2023-06-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 62,
+   "MON100.NS": 31
+  },
+  "value": 6771.12
+ },
+ {
+  "date": "2023-07-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 31,
+   "CPSEETF.NS": 70
+  },
+  "value": 6874.16
+ },
+ {
+  "date": "2023-08-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 31,
+   "CPSEETF.NS": 70
+  },
+  "value": 7298.02
+ },
+ {
+  "date": "2023-09-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 31,
+   "CPSEETF.NS": 70
+  },
+  "value": 7354.96
+ },
+ {
+  "date": "2023-10-03",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 7429.8
+ },
+ {
+  "date": "2023-11-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 7114.72
+ },
+ {
+  "date": "2023-12-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 7693.22
+ },
+ {
+  "date": "2024-01-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 8691.74
+ },
+ {
+  "date": "2024-02-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 9706.64
+ },
+ {
+  "date": "2024-03-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 10594.48
+ },
+ {
+  "date": "2024-04-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 10596.52
+ },
+ {
+  "date": "2024-05-02",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 11407.62
+ },
+ {
+  "date": "2024-06-03",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 12489.52
+ },
+ {
+  "date": "2024-07-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 70,
+   "PSUBNKBEES.NS": 62
+  },
+  "value": 11659.94
+ },
+ {
+  "date": "2024-08-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 58,
+   "JUNIORBEES.NS": 7
+  },
+  "value": 12478.34
+ },
+ {
+  "date": "2024-09-02",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 58,
+   "JUNIORBEES.NS": 7
+  },
+  "value": 12354.59
+ },
+ {
+  "date": "2024-10-01",
+  "weights": {
+   "CPSEETF.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "CPSEETF.NS": 58,
+   "JUNIORBEES.NS": 7
+  },
+  "value": 12387.31
+ },
+ {
+  "date": "2024-11-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 130,
+   "GOLDBEES.NS": 84
+  },
+  "value": 11297.4
+ },
+ {
+  "date": "2024-12-02",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 130,
+   "GOLDBEES.NS": 84
+  },
+  "value": 11446.66
+ },
+ {
+  "date": "2025-01-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 130,
+   "GOLDBEES.NS": 84
+  },
+  "value": 11470.22
+ },
+ {
+  "date": "2025-02-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "GOLDBEES.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 130,
+   "GOLDBEES.NS": 84
+  },
+  "value": 11711.02
+ },
+ {
+  "date": "2025-03-03",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 84,
+   "MON100.NS": 28
+  },
+  "value": 11254.56
+ },
+ {
+  "date": "2025-04-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 84,
+   "CASH": 2
+  },
+  "value": 11474.1
+ },
+ {
+  "date": "2025-05-02",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 84,
+   "BANKBEES.NS": 8
+  },
+  "value": 11607.09
+ },
+ {
+  "date": "2025-06-02",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "BANKBEES.NS": 10
+  },
+  "value": 11847.87
+ },
+ {
+  "date": "2025-07-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "BANKBEES.NS": 10
+  },
+  "value": 12062.96
+ },
+ {
+  "date": "2025-08-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "BANKBEES.NS": 10
+  },
+  "value": 11954.36
+ },
+ {
+  "date": "2025-09-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "MON100.NS": 28
+  },
+  "value": 12108.69
+ },
+ {
+  "date": "2025-10-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "MON100.NS": 28
+  },
+  "value": 13412.95
+ },
+ {
+  "date": "2025-11-03",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "MON100.NS": 28
+  },
+  "value": 14259.65
+ },
+ {
+  "date": "2025-12-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "MON100.NS": 28
+  },
+  "value": 14404.4
+ },
+ {
+  "date": "2026-01-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "MON100.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 73,
+   "MON100.NS": 28
+  },
+  "value": 14718.76
+ },
+ {
+  "date": "2026-02-02",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 63,
+   "PSUBNKBEES.NS": 78
+  },
+  "value": 15011.6
+ },
+ {
+  "date": "2026-03-02",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 63,
+   "PSUBNKBEES.NS": 78
+  },
+  "value": 17149.67
+ },
+ {
+  "date": "2026-04-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 63,
+   "CPSEETF.NS": 70
+  },
+  "value": 14941.06
+ },
+ {
+  "date": "2026-05-04",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 63,
+   "CPSEETF.NS": 70
+  },
+  "value": 15332.99
+ },
+ {
+  "date": "2026-06-01",
+  "weights": {
+   "GOLDBEES.NS": 0.5,
+   "CPSEETF.NS": 0.5
+  },
+  "holdings": {
+   "GOLDBEES.NS": 63,
+   "CPSEETF.NS": 70
+  },
+  "value": 15161.42
+ },
+ {
+  "date": "2026-07-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 21,
+   "JUNIORBEES.NS": 9
+  },
+  "value": 14063.05
+ },
+ {
+  "date": "2026-08-03",
+  "weights": {
+   "MON100.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 21,
+   "JUNIORBEES.NS": 9
+  },
+  "value": 13961.35
+ },
+ {
+  "date": "2026-09-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 21,
+   "JUNIORBEES.NS": 9
+  },
+  "value": 14131.84
+ },
+ {
+  "date": "2026-10-01",
+  "weights": {
+   "MON100.NS": 0.5,
+   "JUNIORBEES.NS": 0.5
+  },
+  "holdings": {
+   "MON100.NS": 21,
+   "JUNIORBEES.NS": 9
+  },
+  "value": 13600.93
+ },
+ {
+  "date": "2026-11-02",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "CASH": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 176,
+   "CASH": 3
+  },
+  "value": 12660.77
+ },
+ {
+  "date": "2026-12-01",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "BANKBEES.NS": 0.5
+  },
+  "holdings": {
+   "ITBEES.NS": 176,
+   "BANKBEES.NS": 9
+  },
+  "value": 12842.87
+ }
+]
