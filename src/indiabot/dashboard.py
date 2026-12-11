@@ -23,9 +23,14 @@ def _read_json(path):
 def describe(cfg) -> str:
     st = cfg["strategy"]
     names = ", ".join(v.get("name", t) for t, v in cfg["universe"].items())
+    if st.get("mode") == "fixed":
+        mix = ", ".join(f"{cfg['universe'][t].get('name', t)} {w:.0%}" for t, w in st["weights"].items())
+        return (f"Keeps a fixed mix ({mix}) and only rebalances when a weight drifts more than "
+                f"{st.get('band', 0):.0%} from target, checked each month-end.")
     when = "each quarter-end" if st.get("rebalance") == "quarterly" else "each month-end"
     trend = " and above its 200-day average" if st.get("trend_sma_days", 200) else ""
-    return (f"Holds the top {st['top_n']} by 3–6 month momentum{trend}, decided {when}. Picks from: {names}.")
+    weights = ", weighted so calmer ETFs get more money" if st.get("weighting") == "inv_vol" else ""
+    return (f"Holds the top {st['top_n']} by 3–6 month momentum{trend}{weights}, decided {when}. Picks from: {names}.")
 
 
 def build(out_dir=None) -> Path:

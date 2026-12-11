@@ -179,7 +179,7 @@ def test_paper_matches_backtest_quarterly_subset(tmp_path, monkeypatch):
 def test_bots_from_config():
     from indiabot.common import load_config
     b = paper.bots(load_config())
-    assert [x[0] for x in b] == ["rotation8", "core3q"]
+    assert [x[0] for x in b][:2] == ["rotation8", "core3q"]
     assert list(b[1][3]["universe"]) == ["NIFTYBEES.NS", "JUNIORBEES.NS", "GOLDBEES.NS"]
     assert b[0][3]["strategy"].get("rebalance", "monthly") == "monthly"
 
@@ -205,3 +205,17 @@ def test_band_cuts_trades():
     c["strategy"]["band"] = .10
     _, band, _ = run(c, synthetic(), 5000)
     assert len(band.trades) < len(no_band.trades)
+
+
+def test_paper_matches_backtest_fixed_band(tmp_path):
+    c = cfg()
+    c["strategy"].update({"mode": "fixed", "weights": {"UP.NS": .5, "GOLDBEES.NS": .3, "FLAT.NS": .2}, "band": .1})
+    px = synthetic()
+    start = px.index[px.index >= "2020-01-01"][0]
+    state = paper.load_state(c, start, tmp_path / "l.json")
+    for i in range(px.index.get_loc(start), len(px)):
+        paper.step(c, px.iloc[: i + 1], state)
+    _, pf, _ = run(c, px, 5000)
+    bt = [(t["date"], t["ticker"], t["side"], t["qty"]) for t in pf.trades]
+    pp = [(t["date"], t["ticker"], t["side"], t["qty"]) for t in state["portfolio"]["trades"]]
+    assert pp == bt

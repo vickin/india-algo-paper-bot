@@ -26,6 +26,19 @@ paper_bots:
     ledger: state/ledger_core3q.json
     universe: [NIFTYBEES.NS, JUNIORBEES.NS, GOLDBEES.NS]
     strategy: {rebalance: quarterly, top_n: 1, trend_sma_days: 0}
+  - id: mix4band
+    name: "Fixed mix 40/20/20/20, 10% band"
+    ledger: state/ledger_mix4band.json
+    universe: [NIFTYBEES.NS, JUNIORBEES.NS, MON100.NS, GOLDBEES.NS]
+    strategy:
+      mode: fixed
+      weights: {NIFTYBEES.NS: 0.4, JUNIORBEES.NS: 0.2, MON100.NS: 0.2, GOLDBEES.NS: 0.2}
+      band: 0.10
+  - id: mom2rp
+    name: "Momentum top 2 of 5, risk-weighted, quarterly"
+    ledger: state/ledger_mom2rp.json
+    universe: [NIFTYBEES.NS, JUNIORBEES.NS, BANKBEES.NS, MON100.NS, GOLDBEES.NS]
+    strategy: {rebalance: quarterly, top_n: 2, weighting: inv_vol, trend_sma_days: 0}
 
 strategy:
   lookbacks_days: [63, 126]   # ~3 and ~6 months; score = average total return
