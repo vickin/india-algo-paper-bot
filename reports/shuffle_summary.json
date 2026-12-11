@@ -1,0 +1,234 @@
+{
+ "ideas": [
+  {
+   "idea": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "train_sharpe": 0.6991325732249364,
+   "train_cagr": 0.13788777929316343,
+   "test_cagr": 0.15105471323577024,
+   "test_after_tax": 0.14134923119571785,
+   "full_after_tax": 0.14048985424867233,
+   "max_dd": -0.2353789159596874,
+   "test_max_dd": -0.14828680591390475,
+   "trades": 9,
+   "costs": 39.853393163783316,
+   "taxes": 93.45125
+  },
+  {
+   "idea": "Core 3, quarterly, top 1 (paper bot 2)",
+   "train_sharpe": 0.6691533574913808,
+   "train_cagr": 0.16179573567349625,
+   "test_cagr": 0.16528535605474626,
+   "test_after_tax": 0.15046223633837452,
+   "full_after_tax": 0.1524151214374445,
+   "max_dd": -0.31675909070735464,
+   "test_max_dd": -0.31675909070735464,
+   "trades": 27,
+   "costs": 472.92767203416895,
+   "taxes": 605.174
+  },
+  {
+   "idea": "Momentum top 2 of 5, risk-weighted, quarterly",
+   "train_sharpe": 0.5476989652245176,
+   "train_cagr": 0.13379777945538196,
+   "test_cagr": 0.1969880330915661,
+   "test_after_tax": 0.16342356787056156,
+   "full_after_tax": 0.13931053955282402,
+   "max_dd": -0.20170992066499693,
+   "test_max_dd": -0.18850502744820774,
+   "trades": 95,
+   "costs": 1247.519127498778,
+   "taxes": 1570.211
+  },
+  {
+   "idea": "Risk parity, 5 ETFs, quarterly",
+   "train_sharpe": 0.46255322309030217,
+   "train_cagr": 0.10688402407627229,
+   "test_cagr": 0.14326861019604764,
+   "test_after_tax": 0.11492438370901392,
+   "full_after_tax": 0.11577721119979478,
+   "max_dd": -0.2482567479066281,
+   "test_max_dd": -0.12781338521202412,
+   "trades": 126,
+   "costs": 1071.725808763714,
+   "taxes": 731.2895
+  },
+  {
+   "idea": "Risk parity, core 3, quarterly",
+   "train_sharpe": 0.4092962324511237,
+   "train_cagr": 0.09754281048675839,
+   "test_cagr": 0.1362878059804764,
+   "test_after_tax": 0.1222838552524792,
+   "full_after_tax": 0.11265343254640192,
+   "max_dd": -0.21015043338906614,
+   "test_max_dd": -0.13171427099579613,
+   "trades": 60,
+   "costs": 529.8417177771007,
+   "taxes": 585.66875
+  },
+  {
+   "idea": "Fixed 50/25/25 Nifty/Next 50/Gold, quarterly",
+   "train_sharpe": 0.3905555025806906,
+   "train_cagr": 0.09979641789806726,
+   "test_cagr": 0.1400559284381775,
+   "test_after_tax": 0.13421000849039388,
+   "full_after_tax": 0.1166188570308786,
+   "max_dd": -0.25046474688215026,
+   "test_max_dd": -0.1422109057372839,
+   "trades": 22,
+   "costs": 171.5294017544899,
+   "taxes": 229.41750000000002
+  },
+  {
+   "idea": "Fixed 50/25/25, rebalance only when 10% off",
+   "train_sharpe": 0.3678251506651168,
+   "train_cagr": 0.09806228679601636,
+   "test_cagr": 0.13596429287980571,
+   "test_after_tax": 0.1256957129400702,
+   "full_after_tax": 0.11410674765313433,
+   "max_dd": -0.2631173060017088,
+   "test_max_dd": -0.1557126503294769,
+   "trades": 3,
+   "costs": 5.691190710840958,
+   "taxes": 0.0
+  },
+  {
+   "idea": "Dual momentum, quarterly",
+   "train_sharpe": 0.3294328586998591,
+   "train_cagr": 0.1122632828160397,
+   "test_cagr": 0.07254905776904974,
+   "test_after_tax": 0.030534767399564178,
+   "full_after_tax": 0.05852526797200652,
+   "max_dd": -0.43699400992698834,
+   "test_max_dd": -0.32625673487843265,
+   "trades": 47,
+   "costs": 791.6255315261941,
+   "taxes": 2640.8482499999996
+  },
+  {
+   "idea": "Risk parity, 5 ETFs, only those above 200-day avg",
+   "train_sharpe": 0.258594921031965,
+   "train_cagr": 0.08728514093666995,
+   "test_cagr": 0.13636541080041198,
+   "test_after_tax": 0.09438716781349732,
+   "full_after_tax": 0.08727700558987417,
+   "max_dd": -0.2513618630660127,
+   "test_max_dd": -0.14532921632586426,
+   "trades": 161,
+   "costs": 1673.025758223318,
+   "taxes": 1511.5790000000002
+  },
+  {
+   "idea": "Momentum top 2 of core 3, risk-weighted, quarterly",
+   "train_sharpe": 0.12138663283208292,
+   "train_cagr": 0.0680538510929467,
+   "test_cagr": 0.08786833778427461,
+   "test_after_tax": 0.08453388383736637,
+   "full_after_tax": 0.06896814272961826,
+   "max_dd": -0.18601476079754864,
+   "test_max_dd": -0.18601476079754864,
+   "trades": 82,
+   "costs": 932.1366397165258,
+   "taxes": 723.4455
+  },
+  {
+   "idea": "Dual momentum: Nifty/Next 50/Nasdaq, else gold, monthly",
+   "train_sharpe": 0.09211166649588633,
+   "train_cagr": 0.05543547189014486,
+   "test_cagr": 0.08364948445849762,
+   "test_after_tax": 0.03641447518748642,
+   "full_after_tax": 0.039882216865693154,
+   "max_dd": -0.3962897642346518,
+   "test_max_dd": -0.35635898982671554,
+   "trades": 85,
+   "costs": 1244.956762021377,
+   "taxes": 1918.5317499999999
+  },
+  {
+   "idea": "Nifty, volatility target 15%",
+   "train_sharpe": 0.08703739688628663,
+   "train_cagr": 0.062310782677111654,
+   "test_cagr": 0.10902517002888601,
+   "test_after_tax": 0.11267758877302825,
+   "full_after_tax": 0.0850120401942489,
+   "max_dd": -0.3615388939471319,
+   "test_max_dd": -0.14616738613671643,
+   "trades": 25,
+   "costs": 231.17862304855606,
+   "taxes": 0.0
+  },
+  {
+   "idea": "Nifty, volatility target 12%",
+   "train_sharpe": -0.06209788623357526,
+   "train_cagr": 0.04119779905170229,
+   "test_cagr": 0.10389394974785526,
+   "test_after_tax": 0.09647126386223781,
+   "full_after_tax": 0.07129590845792322,
+   "max_dd": -0.36323498060740744,
+   "test_max_dd": -0.16420121791545228,
+   "trades": 55,
+   "costs": 528.1924405130057,
+   "taxes": 0.0
+  }
+ ],
+ "benchmark": {
+  "train_sharpe": 0.31335434969585124,
+  "train_cagr": 0.0999582048215939,
+  "test_cagr": 0.12099422365597468,
+  "test_after_tax": 0.119706266889678,
+  "full_after_tax": 0.11037063355353927,
+  "max_dd": -0.36107556930448814,
+  "test_max_dd": -0.1604067732630794
+ },
+ "walk_forward": [
+  {
+   "year": 2019,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.15761657791234507,
+   "nifty": 0.13514421130856236
+  },
+  {
+   "year": 2020,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.29398309442849957,
+   "nifty": 0.15325181807464583
+  },
+  {
+   "year": 2021,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.22309205821691314,
+   "nifty": 0.2583015735119931
+  },
+  {
+   "year": 2022,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": -0.013736031980935648,
+   "nifty": 0.05434142043866785
+  },
+  {
+   "year": 2023,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.2602600460368014,
+   "nifty": 0.20922981676569274
+  },
+  {
+   "year": 2024,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.2380321713183582,
+   "nifty": 0.10320931854241921
+  },
+  {
+   "year": 2025,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.15674477963534383,
+   "nifty": 0.11624476436277398
+  },
+  {
+   "year": 2026,
+   "picked": "Fixed 40/20/20/20 + Nasdaq, 10% band",
+   "return": 0.06340804699817304,
+   "nifty": 0.0010467860402143536
+  }
+ ],
+ "walk_total": 2.467969283422589,
+ "nifty_total": 1.5889387399931354
+}
