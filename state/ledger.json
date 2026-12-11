@@ -1,0 +1,43 @@
+{
+ "started": "2026-12-11",
+ "capital": 5000,
+ "portfolio": {
+  "cash": 23.247752458572904,
+  "units": {
+   "ITBEES.NS": 65,
+   "PSUBNKBEES.NS": 23
+  },
+  "trades": [
+   {
+    "date": "2026-12-11",
+    "ticker": "ITBEES.NS",
+    "side": "buy",
+    "qty": 65,
+    "price": 38.1,
+    "value": 2476.5,
+    "charges": 2.94
+   },
+   {
+    "date": "2026-12-11",
+    "ticker": "PSUBNKBEES.NS",
+    "side": "buy",
+    "qty": 23,
+    "price": 108.45,
+    "value": 2494.35,
+    "charges": 2.96
+   }
+  ],
+  "costs_paid": 5.902416913986007
+ },
+ "pending": null,
+ "last_signal": "2026-12-09",
+ "equity": [
+  {
+   "date": "2026-12-11",
+   "value": 4994.1,
+   "benchmark": 5000.0
+  }
+ ],
+ "benchmark_units": 16,
+ "benchmark_cash": 283.2001953125
+}
