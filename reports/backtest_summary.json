@@ -1,0 +1,164 @@
+{
+ "capital": 5000,
+ "strategy": {
+  "start": "2015-01-01",
+  "end": "2026-12-11",
+  "start_value": 4994.118747217344,
+  "end_value": 13002.189178839519,
+  "cagr": 0.08341918013224592,
+  "volatility": 0.18181093854628996,
+  "max_drawdown": -0.44879461637807405,
+  "sharpe": 0.21132546482981512
+ },
+ "benchmark": {
+  "start": "2015-01-01",
+  "end": "2026-12-11",
+  "start_value": 4994.128246247923,
+  "end_value": 17454.102069795284,
+  "cagr": 0.11046406203137016,
+  "volatility": 0.14566051077676406,
+  "max_drawdown": -0.36107556930448814,
+  "sharpe": 0.39575391780856467
+ },
+ "trades": 146,
+ "costs_paid": 1623.194811155814,
+ "yearly": [
+  {
+   "year": 2015,
+   "strategy": -0.08601671353345741,
+   "benchmark": -0.04150214383547579
+  },
+  {
+   "year": 2016,
+   "strategy": 0.027527749936341106,
+   "benchmark": 0.03929333861670736
+  },
+  {
+   "year": 2017,
+   "strategy": 0.0066090992644916025,
+   "benchmark": 0.29599897435171596
+  },
+  {
+   "year": 2018,
+   "strategy": -0.14550276380800153,
+   "benchmark": 0.04783120142700947
+  },
+  {
+   "year": 2019,
+   "strategy": -0.1855373856031195,
+   "benchmark": 0.13514421130856236
+  },
+  {
+   "year": 2020,
+   "strategy": 0.525728176936157,
+   "benchmark": 0.15325181807464583
+  },
+  {
+   "year": 2021,
+   "strategy": 0.1168379587810453,
+   "benchmark": 0.2583015735119931
+  },
+  {
+   "year": 2022,
+   "strategy": 0.2698835632519663,
+   "benchmark": 0.05434142043866785
+  },
+  {
+   "year": 2023,
+   "strategy": 0.2146556694007986,
+   "benchmark": 0.20922981676569274
+  },
+  {
+   "year": 2024,
+   "strategy": 0.3271470899541553,
+   "benchmark": 0.10320931854241921
+  },
+  {
+   "year": 2025,
+   "strategy": 0.27448452389314504,
+   "benchmark": 0.11624476436277398
+  },
+  {
+   "year": 2026,
+   "strategy": -0.10988710557866466,
+   "benchmark": -0.0010467860402143536
+  }
+ ],
+ "scale": [
+  {
+   "capital": 5000,
+   "cagr": 0.08341918013224592,
+   "costs": 1623.194811155814,
+   "trades": 146
+  },
+  {
+   "capital": 25000,
+   "cagr": 0.09867445187444357,
+   "costs": 3786.7608808249297,
+   "trades": 143
+  },
+  {
+   "capital": 100000,
+   "cagr": 0.10107484415345835,
+   "costs": 12076.139281650363,
+   "trades": 143
+  },
+  {
+   "capital": 500000,
+   "cagr": 0.1017902211307058,
+   "costs": 56332.93726997204,
+   "trades": 143
+  }
+ ],
+ "signal": [
+  {
+   "ticker": "ITBEES.NS",
+   "score": 0.17380643880391244,
+   "above_trend": true,
+   "eligible": true
+  },
+  {
+   "ticker": "PSUBNKBEES.NS",
+   "score": 0.1488101094392752,
+   "above_trend": true,
+   "eligible": true
+  },
+  {
+   "ticker": "BANKBEES.NS",
+   "score": 0.14498444993950288,
+   "above_trend": true,
+   "eligible": true
+  },
+  {
+   "ticker": "NIFTYBEES.NS",
+   "score": 0.10282520579740184,
+   "above_trend": true,
+   "eligible": true
+  },
+  {
+   "ticker": "JUNIORBEES.NS",
+   "score": 0.02791047943073488,
+   "above_trend": true,
+   "eligible": true
+  },
+  {
+   "ticker": "CPSEETF.NS",
+   "score": -0.04451221160638358,
+   "above_trend": false,
+   "eligible": false
+  },
+  {
+   "ticker": "MON100.NS",
+   "score": -0.10044790935850822,
+   "above_trend": false,
+   "eligible": false
+  },
+  {
+   "ticker": "GOLDBEES.NS",
+   "score": -0.1769529627223022,
+   "above_trend": false,
+   "eligible": false
+  }
+ ],
+ "signal_date": "2026-12-11"
+}

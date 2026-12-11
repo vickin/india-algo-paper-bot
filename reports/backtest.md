@@ -6,7 +6,7 @@
 
 | | Strategy | Nifty ETF buy and hold |
 |---|---|---|
-| End value | ₹12,987 | ₹17,442 |
+| End value | ₹13,002 | ₹17,454 |
 | CAGR | 8.3% | 11.0% |
 | Max drawdown | -44.9% | -36.1% |
 | Volatility | 18.2% | 14.6% |
@@ -29,7 +29,7 @@
 | 2023 | 21.5% | 20.9% |
 | 2024 | 32.7% | 10.3% |
 | 2025 | 27.4% | 11.6% |
-| 2026 | -11.1% | -0.2% |
+| 2026 | -11.0% | -0.1% |
 
 ## Cost drag by account size
 
@@ -44,14 +44,14 @@
 
 | ETF | Score | Above 200-day avg | Eligible |
 |---|---|---|---|
-| ITBEES.NS | 17.2% | yes | yes |
-| PSUBNKBEES.NS | 14.7% | yes | yes |
-| BANKBEES.NS | 14.4% | yes | yes |
-| NIFTYBEES.NS | 10.2% | yes | yes |
-| JUNIORBEES.NS | 2.9% | yes | yes |
+| ITBEES.NS | 17.4% | yes | yes |
+| PSUBNKBEES.NS | 14.9% | yes | yes |
+| BANKBEES.NS | 14.5% | yes | yes |
+| NIFTYBEES.NS | 10.3% | yes | yes |
+| JUNIORBEES.NS | 2.8% | yes | yes |
 | CPSEETF.NS | -4.5% | no | no |
 | MON100.NS | -10.0% | no | no |
-| GOLDBEES.NS | -17.8% | no | no |
+| GOLDBEES.NS | -17.7% | no | no |
 
 ## Caveats
 
