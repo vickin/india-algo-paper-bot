@@ -110,3 +110,12 @@ def test_remove_two_day_bad_print():
     df = pd.DataFrame({"A": [100, 101, 11, 12, 102, 103]}, index=idx, dtype=float)
     out = remove_spikes(df)
     assert list(out["A"]) == [100, 101, 101, 101, 102, 103]
+
+
+def test_intraday_bar_ignored_before_close():
+    idx = pd.bdate_range("2026-12-09", periods=3)
+    px = pd.DataFrame({"A": [1.0, 2.0, 3.0]}, index=idx)
+    noon = pd.Timestamp("2026-12-11 12:40", tz="Asia/Kolkata")
+    evening = pd.Timestamp("2026-12-11 17:00", tz="Asia/Kolkata")
+    assert len(paper.drop_unfinished_day(px, noon)) == 2
+    assert len(paper.drop_unfinished_day(px, evening)) == 3

@@ -139,6 +139,14 @@ def summary(cfg, prices, state) -> str:
     return "\n".join(lines) + "\n"
 
 
+def drop_unfinished_day(prices: pd.DataFrame, now=None) -> pd.DataFrame:
+    """Yahoo shows today's bar while the market is open. Ignore it until 3:45 PM IST."""
+    now = now or pd.Timestamp.now(tz="Asia/Kolkata")
+    if prices.index[-1].date() == now.date() and (now.hour, now.minute) < (15, 45):
+        return prices.iloc[:-1]
+    return prices
+
+
 def send_telegram(text: str):
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
@@ -156,6 +164,7 @@ def main():
     from .data import load_prices
     cfg = load_config()
     prices = load_prices(list(cfg["universe"]), start="2013-06-01", refresh=not args.cached)
+    prices = drop_unfinished_day(prices)
     state = load_state(cfg, prices.index[-1])
     notes = step(cfg, prices, state)
     STATE.parent.mkdir(exist_ok=True)
