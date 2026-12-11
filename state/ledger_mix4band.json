@@ -1,0 +1,140 @@
+{
+ "started": "2026-12-11",
+ "capital": 5000,
+ "portfolio": {
+  "cash": 600.58234180245,
+  "units": {
+   "NIFTYBEES.NS": 6,
+   "JUNIORBEES.NS": 1,
+   "MON100.NS": 3,
+   "GOLDBEES.NS": 9
+  },
+  "trades": [
+   {
+    "date": "2026-12-11",
+    "ticker": "NIFTYBEES.NS",
+    "side": "buy",
+    "qty": 6,
+    "price": 295.96,
+    "value": 1775.76,
+    "charges": 2.11
+   },
+   {
+    "date": "2026-12-11",
+    "ticker": "JUNIORBEES.NS",
+    "side": "buy",
+    "qty": 1,
+    "price": 796.93,
+    "value": 796.93,
+    "charges": 0.95
+   },
+   {
+    "date": "2026-12-11",
+    "ticker": "MON100.NS",
+    "side": "buy",
+    "qty": 3,
+    "price": 294.06,
+    "value": 882.18,
+    "charges": 1.05
+   },
+   {
+    "date": "2026-12-11",
+    "ticker": "GOLDBEES.NS",
+    "side": "buy",
+    "qty": 9,
+    "price": 104.37,
+    "value": 939.33,
+    "charges": 1.12
+   }
+  ],
+  "costs_paid": 5.217699396280381,
+  "lots": {
+   "NIFTYBEES.NS": [
+    [
+     "2026-12-11",
+     6,
+     296.31141612469185
+    ]
+   ],
+   "JUNIORBEES.NS": [
+    [
+     "2026-12-11",
+     1,
+     797.8762721306645
+    ]
+   ],
+   "MON100.NS": [
+    [
+     "2026-12-11",
+     3,
+     294.4091661640548
+    ]
+   ],
+   "GOLDBEES.NS": [
+    [
+     "2026-12-11",
+     9,
+     104.49393231406333
+    ]
+   ]
+  },
+  "realized": [],
+  "taxes_paid": 0.0
+ },
+ "pending": null,
+ "last_signal": "2026-12-10",
+ "equity": [
+  {
+   "date": "2026-12-11",
+   "value": 4994.78,
+   "benchmark": 5000.0
+  }
+ ],
+ "benchmark_units": 16,
+ "name": "Fixed mix 40/20/20/20, 10% band",
+ "benchmark_cash": 264.64013671875,
+ "latest": {
+  "date": "2026-12-11",
+  "prices": {
+   "NIFTYBEES.NS": 295.9599914550781,
+   "JUNIORBEES.NS": 796.9299926757812,
+   "BANKBEES.NS": 668.489990234375,
+   "PSUBNKBEES.NS": 109.41000366210938,
+   "CPSEETF.NS": 91.7300033569336,
+   "ITBEES.NS": 38.150001525878906,
+   "MON100.NS": 294.05999755859375,
+   "GOLDBEES.NS": 104.37000274658203,
+   "CASH": 1000.0
+  },
+  "ranking": [
+   {
+    "ticker": "NIFTYBEES.NS",
+    "name": "Nifty 50",
+    "score": 0.11046311627283067,
+    "above_trend": true,
+    "eligible": true
+   },
+   {
+    "ticker": "JUNIORBEES.NS",
+    "name": "Nifty Next 50",
+    "score": 0.03962129564217853,
+    "above_trend": true,
+    "eligible": true
+   },
+   {
+    "ticker": "MON100.NS",
+    "name": "Nasdaq 100",
+    "score": -0.12021844753865435,
+    "above_trend": false,
+    "eligible": false
+   },
+   {
+    "ticker": "GOLDBEES.NS",
+    "name": "Gold",
+    "score": -0.1545597019829778,
+    "above_trend": false,
+    "eligible": false
+   }
+  ]
+ }
+}

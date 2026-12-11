@@ -1,0 +1,113 @@
+{
+ "started": "2026-12-11",
+ "capital": 5000,
+ "portfolio": {
+  "cash": 325.345977098616,
+  "units": {
+   "BANKBEES.NS": 3,
+   "NIFTYBEES.NS": 9
+  },
+  "trades": [
+   {
+    "date": "2026-12-11",
+    "ticker": "BANKBEES.NS",
+    "side": "buy",
+    "qty": 3,
+    "price": 668.49,
+    "value": 2005.47,
+    "charges": 2.38
+   },
+   {
+    "date": "2026-12-11",
+    "ticker": "NIFTYBEES.NS",
+    "side": "buy",
+    "qty": 9,
+    "price": 295.96,
+    "value": 2663.64,
+    "charges": 3.16
+   }
+  ],
+  "costs_paid": 5.5441291025560915,
+  "lots": {
+   "BANKBEES.NS": [
+    [
+     "2026-12-11",
+     3,
+     669.2837592597192
+    ]
+   ],
+   "NIFTYBEES.NS": [
+    [
+     "2026-12-11",
+     9,
+     296.31141612469185
+    ]
+   ]
+  },
+  "realized": [],
+  "taxes_paid": 0.0
+ },
+ "pending": null,
+ "last_signal": "2026-12-10",
+ "equity": [
+  {
+   "date": "2026-12-11",
+   "value": 4994.46,
+   "benchmark": 5000.0
+  }
+ ],
+ "benchmark_units": 16,
+ "name": "Momentum top 2 of 5, risk-weighted, quarterly",
+ "benchmark_cash": 264.64013671875,
+ "latest": {
+  "date": "2026-12-11",
+  "prices": {
+   "NIFTYBEES.NS": 295.9599914550781,
+   "JUNIORBEES.NS": 796.9299926757812,
+   "BANKBEES.NS": 668.489990234375,
+   "PSUBNKBEES.NS": 109.41000366210938,
+   "CPSEETF.NS": 91.7300033569336,
+   "ITBEES.NS": 38.150001525878906,
+   "MON100.NS": 294.05999755859375,
+   "GOLDBEES.NS": 104.37000274658203,
+   "CASH": 1000.0
+  },
+  "ranking": [
+   {
+    "ticker": "BANKBEES.NS",
+    "name": "Nifty Bank",
+    "score": 0.1558619141020584,
+    "above_trend": true,
+    "eligible": true
+   },
+   {
+    "ticker": "NIFTYBEES.NS",
+    "name": "Nifty 50",
+    "score": 0.11046311627283067,
+    "above_trend": true,
+    "eligible": true
+   },
+   {
+    "ticker": "JUNIORBEES.NS",
+    "name": "Nifty Next 50",
+    "score": 0.03962129564217853,
+    "above_trend": true,
+    "eligible": true
+   },
+   {
+    "ticker": "MON100.NS",
+    "name": "Nasdaq 100",
+    "score": -0.12021844753865435,
+    "above_trend": true,
+    "eligible": false
+   },
+   {
+    "ticker": "GOLDBEES.NS",
+    "name": "Gold",
+    "score": -0.1545597019829778,
+    "above_trend": true,
+    "eligible": false
+   }
+  ]
+ }
+}
