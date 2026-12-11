@@ -6,13 +6,18 @@
 
 | | Strategy | Nifty ETF buy and hold |
 |---|---|---|
-| End value | ₹13,021 | ₹17,483 |
+| End value | ₹13,031 | ₹17,484 |
 | CAGR | 8.4% | 11.1% |
 | Max drawdown | -44.9% | -36.1% |
 | Volatility | 18.2% | 14.6% |
 | Sharpe (rf 6%) | 0.21 | 0.40 |
 | Trades | 146 | 1 |
 | Costs paid | ₹1,623 | — |
+| Tax paid along the way (est.) | ₹1,158 | ₹0 |
+| Value after selling everything and paying tax | ₹10,449 | ₹17,450 |
+| CAGR after tax | 6.4% | 11.0% |
+
+Tax estimate: today's rules for every year, slab rate 30% for short-term gold and international ETF gains, tax paid from cash each April. Cess, surcharge and other income ignored.
 
 ## Calendar-year returns
 
@@ -29,7 +34,7 @@
 | 2023 | 21.5% | 20.9% |
 | 2024 | 32.7% | 10.3% |
 | 2025 | 27.4% | 11.6% |
-| 2026 | -10.9% | 0.1% |
+| 2026 | -10.8% | 0.1% |
 
 ## Cost drag by account size
 
@@ -44,14 +49,14 @@
 
 | ETF | Score | Above 200-day avg | Eligible |
 |---|---|---|---|
-| ITBEES.NS | 17.4% | yes | yes |
-| PSUBNKBEES.NS | 15.0% | yes | yes |
+| ITBEES.NS | 17.6% | yes | yes |
+| PSUBNKBEES.NS | 15.1% | yes | yes |
 | BANKBEES.NS | 14.8% | yes | yes |
 | NIFTYBEES.NS | 10.5% | yes | yes |
 | JUNIORBEES.NS | 2.9% | yes | yes |
-| CPSEETF.NS | -4.5% | no | no |
-| MON100.NS | -11.1% | no | no |
-| GOLDBEES.NS | -17.8% | no | no |
+| CPSEETF.NS | -4.4% | no | no |
+| MON100.NS | -10.8% | no | no |
+| GOLDBEES.NS | -17.6% | no | no |
 
 ## Caveats
 
