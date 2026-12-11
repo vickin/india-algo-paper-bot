@@ -6,7 +6,7 @@
 
 | | Strategy | Nifty ETF buy and hold |
 |---|---|---|
-| End value | ₹12,970 | ₹17,413 |
+| End value | ₹12,970 | ₹17,414 |
 | CAGR | 8.3% | 11.0% |
 | Max drawdown | -67.3% | -89.4% |
 | Volatility | 32.6% | 248.3% |
@@ -44,7 +44,7 @@
 
 | ETF | Score | Above 200-day avg | Eligible |
 |---|---|---|---|
-| ITBEES.NS | 17.2% | yes | yes |
+| ITBEES.NS | 17.1% | yes | yes |
 | PSUBNKBEES.NS | 14.4% | yes | yes |
 | BANKBEES.NS | 14.1% | yes | yes |
 | NIFTYBEES.NS | 10.0% | yes | yes |
