@@ -16,13 +16,32 @@ def load_prices(tickers, start="2014-01-01", end=None, refresh=True) -> pd.DataF
         if set(tickers) <= set(df.columns):
             return df[list(tickers)]
 
+    import time
+
     import yfinance as yf
 
-    raw = yf.download(list(tickers), start=start, end=end, auto_adjust=True, progress=False, threads=True)
-    close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": tickers[0]})
+    def fetch(ts):
+        raw = yf.download(list(ts), start=start, end=end, auto_adjust=True, progress=False, threads=False)
+        if raw is None or raw.empty:
+            return pd.DataFrame()
+        if isinstance(raw.columns, pd.MultiIndex):
+            return raw["Close"]
+        return raw[["Close"]].rename(columns={"Close": ts[0]})
+
+    close = fetch(tickers)
+    # Yahoo sometimes drops a ticker from a batch (rate limits); retry those one at a time.
+    for attempt in range(4):
+        missing = [t for t in tickers if t not in close.columns or close[t].dropna().empty]
+        if not missing:
+            break
+        time.sleep(5 * (attempt + 1))
+        for t in missing:
+            one = fetch([t])
+            if not one.empty and t in one.columns:
+                close = close.drop(columns=[t], errors="ignore").join(one[[t]], how="outer")
     close = close.dropna(how="all").sort_index()
     close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
-    # Yahoo occasionally reports a zero or a one-day spike; drop zeros, keep the rest.
+    # Yahoo occasionally reports a zero or a one-day spike; drop both.
     close = close.where(close > 0)
     close = remove_spikes(close)
     missing = [t for t in tickers if t not in close.columns or close[t].dropna().empty]
