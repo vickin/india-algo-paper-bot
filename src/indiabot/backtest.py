@@ -15,7 +15,7 @@ from .common import ROOT, kinds, load_config, metrics, month_end_signal_dates, w
 from .costs import order_charges
 from .portfolio import Portfolio
 from .tax import fy_of, tax_for
-from .strategy import Params, scores, target_weights
+from .strategy import Params, allocate, drift, scores
 
 
 def run(cfg: dict, prices: pd.DataFrame, capital: float):
@@ -42,7 +42,7 @@ def run(cfg: dict, prices: pd.DataFrame, capital: float):
     # Start invested: take the signal from the close before the first day.
     prior = px.index[px.index < days[0]]
     if len(prior):
-        pending = target_weights(px.drop(columns=["CASH"]), prior[-1], p, [])
+        pending = allocate(px.drop(columns=["CASH"]), prior[-1], p, [])
 
     tax_cfg = cfg.get("tax") or {}
     taxed = bool(tax_cfg.get("enabled"))
@@ -62,7 +62,9 @@ def run(cfg: dict, prices: pd.DataFrame, capital: float):
             pending = None
         equity[d] = pf.value(row)
         if d in signals and d != days[-1]:
-            pending = target_weights(px.drop(columns=["CASH"]), d, p, pf.holdings())
+            w = allocate(px.drop(columns=["CASH"]), d, p, pf.holdings())
+            if p.band <= 0 or drift(pf.units, pf.cash, row, w) > p.band:
+                pending = w
     return pd.Series(equity), pf, log
 
 

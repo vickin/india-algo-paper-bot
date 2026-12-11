@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["src/indiabot/research.py"]
+    paths: ["src/indiabot/research.py", "src/indiabot/shuffle.py", "src/indiabot/strategy.py"]
 permissions:
   contents: write
 jobs:
@@ -16,6 +16,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: PYTHONPATH=src python -m indiabot.research
+      - run: PYTHONPATH=src python -m indiabot.shuffle
       - name: Commit report
         run: |
           git config user.name "paper-bot"

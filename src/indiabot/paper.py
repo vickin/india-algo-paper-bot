@@ -19,7 +19,7 @@ import pandas as pd
 
 from .common import CASH_START_PRICE, ROOT, kinds, load_config, metrics
 from .portfolio import Portfolio
-from .strategy import CASH, Params, scores, target_weights
+from .strategy import CASH, Params, allocate, drift, scores
 
 STATE = ROOT / "state" / "ledger.json"
 
@@ -71,7 +71,7 @@ def step(cfg, prices: pd.DataFrame, state: dict) -> list:
         if not state["equity"] and state["pending"] is None and state["last_signal"] is None:
             prev = px.index[px.index < d]
             if len(prev):
-                w = target_weights(univ, prev[-1], p, [])
+                w = allocate(univ, prev[-1], p, [])
                 state["pending"] = {"signal_date": str(prev[-1].date()), "weights": w}
 
         if state["pending"]:
@@ -98,7 +98,10 @@ def step(cfg, prices: pd.DataFrame, state: dict) -> list:
         if p.rebalance == "quarterly" and d.month not in (3, 6, 9, 12):
             is_month_end = False
         if is_month_end and state["last_signal"] != ds:
-            w = target_weights(univ, d, p, pf.holdings())
+            w = allocate(univ, d, p, pf.holdings())
+            if p.band > 0 and drift(pf.units, pf.cash, row, w) <= p.band:
+                state["last_signal"] = ds
+                continue
             state["pending"] = {"signal_date": ds, "weights": w}
             notes.append(f"{ds}: month-end signal -> {', '.join(f'{t} {v:.0%}' for t, v in w.items())}")
 

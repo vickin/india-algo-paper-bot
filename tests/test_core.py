@@ -182,3 +182,26 @@ def test_bots_from_config():
     assert [x[0] for x in b] == ["rotation8", "core3q"]
     assert list(b[1][3]["universe"]) == ["NIFTYBEES.NS", "JUNIORBEES.NS", "GOLDBEES.NS"]
     assert b[0][3]["strategy"].get("rebalance", "monthly") == "monthly"
+
+
+@pytest.mark.parametrize("strat", [
+    {"mode": "fixed", "weights": {"UP.NS": .5, "GOLDBEES.NS": .3}},
+    {"mode": "inv_vol", "trend_sma_days": 0},
+    {"mode": "vol_target", "weights": {"UP.NS": 1}, "target_vol": .08},
+    {"mode": "dual_momentum", "risky": ["UP.NS", "FLAT.NS"], "defensive": ["GOLDBEES.NS"]},
+    {"mode": "momentum", "top_n": 2, "weighting": "inv_vol"},
+])
+def test_allocate_modes_sum_to_one(strat):
+    from indiabot.strategy import allocate
+    px = synthetic()
+    w = allocate(px, px.index[-1], Params.from_config(strat), [])
+    assert sum(w.values()) == pytest.approx(1) and all(v >= 0 for v in w.values())
+
+
+def test_band_cuts_trades():
+    c = cfg()
+    c["strategy"].update({"mode": "fixed", "weights": {"UP.NS": .5, "GOLDBEES.NS": .5}})
+    _, no_band, _ = run(c, synthetic(), 5000)
+    c["strategy"]["band"] = .10
+    _, band, _ = run(c, synthetic(), 5000)
+    assert len(band.trades) < len(no_band.trades)
