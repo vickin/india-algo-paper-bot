@@ -4,21 +4,21 @@
   "start": "2015-01-01",
   "end": "2026-12-11",
   "start_value": 4994.118747217344,
-  "end_value": 13031.519256964519,
-  "cagr": 0.08362361238591798,
-  "volatility": 0.18179662358930143,
+  "end_value": 13039.0390933903,
+  "cagr": 0.08367595815458073,
+  "volatility": 0.18179332758920777,
   "max_drawdown": -0.44879461637807405,
-  "sharpe": 0.21238749965078682
+  "sharpe": 0.2126593803020894
  },
  "benchmark": {
   "start": "2015-01-01",
   "end": "2026-12-11",
   "start_value": 4994.128246247923,
-  "end_value": 17492.451709687863,
-  "cagr": 0.11066815877908631,
-  "volatility": 0.14565685758657157,
+  "end_value": 17493.042285859738,
+  "cagr": 0.11067129861826497,
+  "volatility": 0.14565682332497878,
   "max_drawdown": -0.36107556930448814,
-  "sharpe": 0.3970488238683401
+  "sharpe": 0.3970687056854607
  },
  "trades": 146,
  "costs_paid": 1623.194811155814,
@@ -80,32 +80,32 @@
   },
   {
    "year": 2026,
-   "strategy": -0.1078792067260671,
-   "benchmark": 0.0011480845908671267
+   "strategy": -0.10736440854289497,
+   "benchmark": 0.0011818851245539719
   }
  ],
  "scale": [
   {
    "capital": 5000,
-   "cagr": 0.08362361238591798,
+   "cagr": 0.08367595815458073,
    "costs": 1623.194811155814,
    "trades": 146
   },
   {
    "capital": 25000,
-   "cagr": 0.09888805855820126,
+   "cagr": 0.09894328398519159,
    "costs": 3786.7608808249297,
    "trades": 143
   },
   {
    "capital": 100000,
-   "cagr": 0.10128890979975691,
+   "cagr": 0.10134426412265274,
    "costs": 12076.139281650363,
    "trades": 143
   },
   {
    "capital": 500000,
-   "cagr": 0.1020044391615531,
+   "cagr": 0.10205983232587768,
    "costs": 56332.93726997204,
    "trades": 143
   }
@@ -113,31 +113,31 @@
  "signal": [
   {
    "ticker": "ITBEES.NS",
-   "score": 0.1759613323312479,
+   "score": 0.176269123935343,
    "above_trend": true,
    "eligible": true
   },
   {
    "ticker": "PSUBNKBEES.NS",
-   "score": 0.15145396964935898,
+   "score": 0.15409782985944265,
    "above_trend": true,
    "eligible": true
   },
   {
    "ticker": "BANKBEES.NS",
-   "score": 0.14824182551283704,
+   "score": 0.14934486885915177,
    "above_trend": true,
    "eligible": true
   },
   {
    "ticker": "NIFTYBEES.NS",
-   "score": 0.10525513682335919,
+   "score": 0.10529255723636044,
    "above_trend": true,
    "eligible": true
   },
   {
    "ticker": "JUNIORBEES.NS",
-   "score": 0.02933810118818836,
+   "score": 0.03011686877766362,
    "above_trend": true,
    "eligible": true
   },
@@ -149,13 +149,13 @@
   },
   {
    "ticker": "MON100.NS",
-   "score": -0.10765136294692929,
+   "score": -0.10731697651651134,
    "above_trend": false,
    "eligible": false
   },
   {
    "ticker": "GOLDBEES.NS",
-   "score": -0.17097614934842353,
+   "score": -0.17105585721720967,
    "above_trend": false,
    "eligible": false
   }
@@ -163,10 +163,10 @@
  "signal_date": "2026-12-11",
  "after_tax": {
   "taxes_paid": 1157.54325,
-  "strategy_value": 10449.463761116773,
-  "benchmark_value": 17458.841440614946,
-  "strategy_cagr": 0.06366637701828037,
-  "benchmark_cagr": 0.11038004987803873,
+  "strategy_value": 10455.397397157316,
+  "benchmark_value": 17459.43139821379,
+  "strategy_cagr": 0.06371693898288866,
+  "benchmark_cagr": 0.11038319165151544,
   "slab_rate": 0.3
  }
 }
