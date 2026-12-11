@@ -1,0 +1,11 @@
+[project]
+name = "indiabot"
+version = "0.1.0"
+description = "NSE ETF momentum rotation: backtester and paper-trading bot"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

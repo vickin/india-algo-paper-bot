@@ -1,0 +1,95 @@
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from indiabot import paper
+from indiabot.backtest import buy_and_hold, run
+from indiabot.costs import DP_PER_SELL, order_charges
+from indiabot.portfolio import Portfolio
+from indiabot.strategy import CASH, Params, target_weights
+
+
+def synthetic(days=900, seed=1):
+    idx = pd.bdate_range("2019-01-01", periods=days)
+    rng = np.random.default_rng(seed)
+    drift = {"UP.NS": 0.0008, "FLAT.NS": 0.0, "DOWN.NS": -0.0006, "GOLDBEES.NS": 0.0003}
+    data = {t: 100 * np.exp(np.cumsum(mu + 0.01 * rng.standard_normal(days))) for t, mu in drift.items()}
+    return pd.DataFrame(data, index=idx)
+
+
+def cfg():
+    return {
+        "capital": 5000,
+        "universe": {"UP.NS": {"kind": "equity"}, "FLAT.NS": {"kind": "equity"},
+                     "DOWN.NS": {"kind": "equity"}, "GOLDBEES.NS": {"kind": "gold"}},
+        "benchmark": "UP.NS",
+        "strategy": {"lookbacks_days": [63, 126], "trend_sma_days": 200, "top_n": 2,
+                     "hold_buffer": 1, "min_history_days": 200},
+        "cash": {"annual_yield": 0.06},
+        "costs": {"broker": "zerodha_delivery", "slippage_pct": 0.1},
+        "backtest": {"start": "2020-01-01", "end": None},
+    }
+
+
+def test_sell_charges_include_dp_and_buy_has_stamp():
+    s = order_charges("sell", 2500, "equity", 0)
+    b = order_charges("buy", 2500, "equity", 0)
+    assert s.dp == DP_PER_SELL and b.dp == 0
+    assert b.stamp == pytest.approx(0.375)
+    assert order_charges("sell", 2500, "gold", 0).stt == 0
+
+
+def test_weights_sum_to_one_and_skip_downtrend():
+    px = synthetic()
+    w = target_weights(px, px.index[-1], Params(), [])
+    assert sum(w.values()) == pytest.approx(1)
+    assert "DOWN.NS" not in w
+
+
+def test_all_downtrend_goes_to_cash():
+    idx = pd.bdate_range("2019-01-01", periods=400)
+    px = pd.DataFrame({"A.NS": np.linspace(200, 100, 400), "B.NS": np.linspace(300, 120, 400)}, index=idx)
+    assert target_weights(px, idx[-1], Params(), []) == {CASH: 1.0}
+
+
+def test_no_lookahead():
+    px = synthetic()
+    d = px.index[500]
+    w1 = target_weights(px, d, Params(), [])
+    mutated = px.copy()
+    mutated.loc[mutated.index > d] *= 0.1
+    assert target_weights(mutated, d, Params(), []) == w1
+
+
+def test_portfolio_never_negative_cash_and_whole_units():
+    px = synthetic()
+    eq, pf, _ = run(cfg(), px, 5000)
+    assert pf.cash >= -1e-6
+    assert all(float(u).is_integer() for u in pf.units.values())
+    assert eq.iloc[0] < 5000  # paid charges on the first buy
+    assert len(pf.trades) > 0
+
+
+def test_buy_and_hold_benchmark():
+    bh = buy_and_hold(cfg(), synthetic(), 5000)
+    assert bh.iloc[0] < 5000 and bh.iloc[0] > 4900
+
+
+def test_paper_matches_backtest_trades(tmp_path, monkeypatch):
+    """The paper bot, fed one day at a time, makes the same trades as the backtest."""
+    c = cfg()
+    px = synthetic()
+    start = px.index[px.index >= "2020-01-01"][0]
+    monkeypatch.setattr(paper, "STATE", tmp_path / "ledger.json")
+    state = paper.load_state(c, start)
+    for i in range(px.index.get_loc(start), len(px)):
+        paper.step(c, px.iloc[: i + 1], state)
+        state = json.loads(json.dumps(state))  # survives a save and reload
+    _, pf, _ = run(c, px, 5000)
+    bt = [(t["date"], t["ticker"], t["side"], t["qty"]) for t in pf.trades]
+    pp = [(t["date"], t["ticker"], t["side"], t["qty"]) for t in state["portfolio"]["trades"]]
+    assert pp == bt
+    assert state["equity"][-1]["value"] == pytest.approx(pf.value({**px.iloc[-1].to_dict(),
+        CASH: paper._cash_price(c, state["started"], px.index[-1])}), rel=1e-6)

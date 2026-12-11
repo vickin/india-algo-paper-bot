@@ -1,0 +1,35 @@
+# ETF momentum rotation on NSE. All amounts in INR.
+capital: 5000
+
+# Candidates. kind decides the statutory charges (see src/indiabot/costs.py).
+# Tickers are Yahoo Finance symbols for NSE.
+universe:
+  NIFTYBEES.NS:   {kind: equity, name: Nifty 50}
+  JUNIORBEES.NS:  {kind: equity, name: Nifty Next 50}
+  BANKBEES.NS:    {kind: equity, name: Nifty Bank}
+  PSUBNKBEES.NS:  {kind: equity, name: Nifty PSU Bank}
+  CPSEETF.NS:     {kind: equity, name: CPSE}
+  ITBEES.NS:      {kind: equity, name: Nifty IT}
+  MON100.NS:      {kind: intl,   name: Nasdaq 100}
+  GOLDBEES.NS:    {kind: gold,   name: Gold}
+
+benchmark: NIFTYBEES.NS
+
+strategy:
+  lookbacks_days: [63, 126]   # ~3 and ~6 months; score = average total return
+  trend_sma_days: 200         # only hold assets trading above their 200-day average
+  top_n: 2                    # how many ETFs to hold
+  hold_buffer: 1              # keep a holding while its rank <= top_n + buffer (cuts turnover)
+  min_history_days: 200
+
+# When fewer than top_n assets qualify, the rest sits in a liquid fund (LIQUIDBEES in real life).
+cash:
+  annual_yield: 0.06
+
+costs:
+  broker: zerodha_delivery
+  slippage_pct: 0.10          # assumed spread + impact per side, percent of order value
+
+backtest:
+  start: "2015-01-01"
+  end: null                   # null = up to the latest data
