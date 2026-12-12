@@ -94,44 +94,44 @@
  "name": "Fixed mix 40/20/20/20, 10% band",
  "benchmark_cash": 264.64013671875,
  "latest": {
-  "date": "2026-12-11",
+  "date": "2026-12-10",
   "prices": {
-   "NIFTYBEES.NS": 295.9599914550781,
-   "JUNIORBEES.NS": 796.9299926757812,
-   "BANKBEES.NS": 668.489990234375,
-   "PSUBNKBEES.NS": 109.41000366210938,
-   "CPSEETF.NS": 91.7300033569336,
-   "ITBEES.NS": 38.150001525878906,
-   "MON100.NS": 294.05999755859375,
-   "GOLDBEES.NS": 104.37000274658203,
-   "CASH": 1000.0
+   "NIFTYBEES.NS": 294.04998779296875,
+   "JUNIORBEES.NS": 794.9299926757812,
+   "BANKBEES.NS": 663.1199951171875,
+   "PSUBNKBEES.NS": 109.47000122070312,
+   "CPSEETF.NS": 91.61000061035156,
+   "ITBEES.NS": 38.52000045776367,
+   "MON100.NS": 298.0400085449219,
+   "GOLDBEES.NS": 105.44999694824219,
+   "CASH": 999.8403718977462
   },
   "ranking": [
    {
     "ticker": "NIFTYBEES.NS",
     "name": "Nifty 50",
-    "score": 0.11046311627283067,
+    "score": 0.0992736891610313,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "JUNIORBEES.NS",
     "name": "Nifty Next 50",
-    "score": 0.03962129564217853,
+    "score": 0.03171321955206163,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "MON100.NS",
     "name": "Nasdaq 100",
-    "score": -0.12021844753865435,
+    "score": -0.09412582605076164,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "GOLDBEES.NS",
     "name": "Gold",
-    "score": -0.1545597019829778,
+    "score": -0.15966006395237609,
     "above_trend": false,
     "eligible": false
    }
