@@ -54,57 +54,62 @@
    "date": "2026-12-11",
    "value": 4994.46,
    "benchmark": 5000.0
+  },
+  {
+   "date": "2026-12-14",
+   "value": 4973.76,
+   "benchmark": 4982.72
   }
  ],
  "benchmark_units": 16,
  "name": "Momentum top 2 of 5, risk-weighted, quarterly",
  "benchmark_cash": 264.64013671875,
  "latest": {
-  "date": "2026-12-10",
+  "date": "2026-12-14",
   "prices": {
-   "NIFTYBEES.NS": 294.04998779296875,
-   "JUNIORBEES.NS": 794.9299926757812,
-   "BANKBEES.NS": 663.1199951171875,
-   "PSUBNKBEES.NS": 109.47000122070312,
-   "CPSEETF.NS": 91.61000061035156,
-   "ITBEES.NS": 38.52000045776367,
-   "MON100.NS": 298.0400085449219,
-   "GOLDBEES.NS": 105.44999694824219,
-   "CASH": 999.8403718977462
+   "NIFTYBEES.NS": 294.8800048828125,
+   "JUNIORBEES.NS": 792.969970703125,
+   "BANKBEES.NS": 664.8300170898438,
+   "PSUBNKBEES.NS": 106.8499984741211,
+   "CPSEETF.NS": 91.6500015258789,
+   "ITBEES.NS": 37.779998779296875,
+   "MON100.NS": 296.7200012207031,
+   "GOLDBEES.NS": 103.16999816894531,
+   "CASH": 1000.4790372342322
   },
   "ranking": [
    {
     "ticker": "BANKBEES.NS",
     "name": "Nifty Bank",
-    "score": 0.14286462068955674,
+    "score": 0.1513498349510498,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "NIFTYBEES.NS",
     "name": "Nifty 50",
-    "score": 0.0992736891610313,
+    "score": 0.11123969181622761,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "JUNIORBEES.NS",
     "name": "Nifty Next 50",
-    "score": 0.03171321955206163,
+    "score": 0.0391736268925621,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "MON100.NS",
     "name": "Nasdaq 100",
-    "score": -0.09412582605076164,
+    "score": -0.1031163568561187,
     "above_trend": true,
     "eligible": false
    },
    {
     "ticker": "GOLDBEES.NS",
     "name": "Gold",
-    "score": -0.15966006395237609,
+    "score": -0.15740934171319998,
     "above_trend": true,
     "eligible": false
    }
