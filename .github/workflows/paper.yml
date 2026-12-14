@@ -4,7 +4,11 @@ on:
     inputs:
       summary: {description: "Write the weekly summary", type: boolean, default: true}
   schedule:
+    # GitHub often runs scheduled jobs hours late or skips them, so there are three tries a day.
+    # Extra runs change nothing: the bot only adds days it hasn't seen, filled at that day's close.
     - cron: "30 11 * * 1-5"   # 5:00 PM IST, Monday to Friday
+    - cron: "45 14 * * 1-5"   # 8:15 PM IST
+    - cron: "15 2 * * 2-6"    # 7:45 AM IST next morning
 permissions:
   contents: write
 concurrency: paper-ledger
@@ -22,7 +26,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           FLAG=""
-          if [ "$(TZ=Asia/Kolkata date +%u)" = "5" ] || [ "${{ inputs.summary }}" = "true" ]; then FLAG="--summary"; fi
+          # Weekly summary on Friday evening, or on the Saturday-morning catch-up run.
+          if [ "$(TZ=Asia/Kolkata date +%u)" = "5" ] || [ "$(TZ=Asia/Kolkata date +%u)" = "6" ] || [ "${{ inputs.summary }}" = "true" ]; then FLAG="--summary"; fi
           PYTHONPATH=src python -m indiabot.paper $FLAG
       - name: Save ledger
         run: |
