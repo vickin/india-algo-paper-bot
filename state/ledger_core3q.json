@@ -47,43 +47,48 @@
    "date": "2026-12-15",
    "value": 4991.98,
    "benchmark": 4997.6
+  },
+  {
+   "date": "2026-12-16",
+   "value": 4951.18,
+   "benchmark": 4956.8
   }
  ],
  "benchmark_units": 16,
  "name": "Core 3, quarterly, top 1",
  "benchmark_cash": 264.64013671875,
  "latest": {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "prices": {
-   "NIFTYBEES.NS": 294.8800048828125,
-   "JUNIORBEES.NS": 792.969970703125,
-   "BANKBEES.NS": 664.8300170898438,
-   "PSUBNKBEES.NS": 106.8499984741211,
-   "CPSEETF.NS": 91.6500015258789,
-   "ITBEES.NS": 37.779998779296875,
-   "MON100.NS": 296.7200012207031,
-   "GOLDBEES.NS": 103.16999816894531,
-   "CASH": 1000.4790372342322
+   "NIFTYBEES.NS": 293.260009765625,
+   "JUNIORBEES.NS": 788.47998046875,
+   "BANKBEES.NS": 654.9500122070312,
+   "PSUBNKBEES.NS": 103.0999984741211,
+   "CPSEETF.NS": 91.0,
+   "ITBEES.NS": 36.650001525878906,
+   "MON100.NS": 291.7799987792969,
+   "GOLDBEES.NS": 102.36000061035156,
+   "CASH": 1000.7985228706424
   },
   "ranking": [
    {
     "ticker": "NIFTYBEES.NS",
     "name": "Nifty 50",
-    "score": 0.11123969181622761,
+    "score": 0.09069807093870352,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "JUNIORBEES.NS",
     "name": "Nifty Next 50",
-    "score": 0.0391736268925621,
+    "score": 0.013904961048452624,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "GOLDBEES.NS",
     "name": "Gold",
-    "score": -0.15740934171319998,
+    "score": -0.17857657357137252,
     "above_trend": true,
     "eligible": false
    }
