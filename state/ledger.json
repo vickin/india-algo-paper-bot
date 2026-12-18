@@ -85,72 +85,72 @@
  "name": "8 ETFs, monthly, top 2",
  "benchmark_cash": 264.64013671875,
  "latest": {
-  "date": "2026-12-18",
+  "date": "2026-12-17",
   "prices": {
-   "NIFTYBEES.NS": 294.2300109863281,
-   "JUNIORBEES.NS": 790.739990234375,
-   "BANKBEES.NS": 662.0499877929688,
-   "PSUBNKBEES.NS": 106.33999633789062,
-   "CPSEETF.NS": 91.94999694824219,
-   "ITBEES.NS": 36.33000183105469,
-   "MON100.NS": 292.0199890136719,
-   "GOLDBEES.NS": 102.38999938964844,
-   "CASH": 1001.1181105292519
+   "NIFTYBEES.NS": 292.6199951171875,
+   "JUNIORBEES.NS": 787.5499877929688,
+   "BANKBEES.NS": 657.52001953125,
+   "PSUBNKBEES.NS": 103.66999816894531,
+   "CPSEETF.NS": 91.37000274658203,
+   "ITBEES.NS": 36.06999969482422,
+   "MON100.NS": 291.6099853515625,
+   "GOLDBEES.NS": 103.04000091552734,
+   "CASH": 1000.9583039451362
   },
   "ranking": [
    {
-    "ticker": "ITBEES.NS",
-    "name": "Nifty IT",
-    "score": 0.13181971474355114,
+    "ticker": "BANKBEES.NS",
+    "name": "Nifty Bank",
+    "score": 0.12411854840138548,
     "above_trend": true,
     "eligible": true
    },
    {
-    "ticker": "BANKBEES.NS",
-    "name": "Nifty Bank",
-    "score": 0.12570803075667092,
+    "ticker": "ITBEES.NS",
+    "name": "Nifty IT",
+    "score": 0.11724535184697882,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "PSUBNKBEES.NS",
     "name": "Nifty PSU Bank",
-    "score": 0.1217841519972509,
+    "score": 0.10856571524564507,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "NIFTYBEES.NS",
     "name": "Nifty 50",
-    "score": 0.0937748801975199,
+    "score": 0.09154743630226725,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "JUNIORBEES.NS",
     "name": "Nifty Next 50",
-    "score": 0.02393374156145045,
+    "score": 0.024525038905629626,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "CPSEETF.NS",
     "name": "CPSE",
-    "score": -0.034730830112390754,
+    "score": -0.03469080783284201,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "MON100.NS",
     "name": "Nasdaq 100",
-    "score": -0.11511130662306218,
+    "score": -0.11725563774437109,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "GOLDBEES.NS",
     "name": "Gold",
-    "score": -0.17644795155950566,
+    "score": -0.1682236526255506,
     "above_trend": false,
     "eligible": false
    }
