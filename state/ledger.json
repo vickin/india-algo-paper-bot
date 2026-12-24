@@ -105,72 +105,72 @@
  "name": "8 ETFs, monthly, top 2",
  "benchmark_cash": 264.64013671875,
  "latest": {
-  "date": "2026-12-24",
+  "date": "2026-12-23",
   "prices": {
-   "NIFTYBEES.NS": 288.5299987792969,
-   "JUNIORBEES.NS": 776.47998046875,
-   "BANKBEES.NS": 651.8200073242188,
-   "PSUBNKBEES.NS": 103.0,
-   "CPSEETF.NS": 90.44999694824219,
-   "ITBEES.NS": 35.150001525878906,
-   "MON100.NS": 283.5,
-   "GOLDBEES.NS": 102.80999755859375,
-   "CASH": 1002.0774859641195
+   "NIFTYBEES.NS": 290.3800048828125,
+   "JUNIORBEES.NS": 778.22998046875,
+   "BANKBEES.NS": 651.3300170898438,
+   "PSUBNKBEES.NS": 102.58000183105469,
+   "CPSEETF.NS": 91.0199966430664,
+   "ITBEES.NS": 35.939998626708984,
+   "MON100.NS": 282.4100036621094,
+   "GOLDBEES.NS": 101.66000366210938,
+   "CASH": 1001.9175262367239
   },
   "ranking": [
    {
     "ticker": "ITBEES.NS",
     "name": "Nifty IT",
-    "score": 0.11982903598431793,
+    "score": 0.15354139526483712,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "BANKBEES.NS",
     "name": "Nifty Bank",
-    "score": 0.10096157243481807,
+    "score": 0.10325716150334519,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "PSUBNKBEES.NS",
     "name": "Nifty PSU Bank",
-    "score": 0.08135068210636487,
+    "score": 0.0794243348187228,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "NIFTYBEES.NS",
     "name": "Nifty 50",
-    "score": 0.06593416917946404,
+    "score": 0.07667060163269768,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "JUNIORBEES.NS",
     "name": "Nifty Next 50",
-    "score": -0.010303202691977265,
+    "score": -0.003642415548355704,
     "above_trend": true,
     "eligible": false
    },
    {
     "ticker": "CPSEETF.NS",
     "name": "CPSE",
-    "score": -0.05799248897997278,
+    "score": -0.051589226404570254,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "MON100.NS",
     "name": "Nasdaq 100",
-    "score": -0.14881635721329273,
+    "score": -0.14256791158788912,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "GOLDBEES.NS",
     "name": "Gold",
-    "score": -0.1662129659938913,
+    "score": -0.17379236005203424,
     "above_trend": false,
     "eligible": false
    }
