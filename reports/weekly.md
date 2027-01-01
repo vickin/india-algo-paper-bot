@@ -1,58 +1,58 @@
-# Paper bots, week to 2026-12-30
+# Paper bots, week to 2026-12-31
 
 ## 8 ETFs, monthly, top 2
 
-Value ₹4,644 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,840.
-This week: strategy -1.20%, Nifty hold -1.43%.
+Value ₹4,664 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,874.
+This week: strategy +0.14%, Nifty hold -0.15%.
 Cash ₹107. Charges paid so far ₹5.80.
 
 Holdings:
-- ITBEES.NS: 65 units, ₹2,314
-- PSUBNKBEES.NS: 22 units, ₹2,222
+- ITBEES.NS: 65 units, ₹2,318
+- PSUBNKBEES.NS: 22 units, ₹2,239
 
-Pending order: none
+Pending order: {'ITBEES.NS': 0.5, 'PSUBNKBEES.NS': 0.5}
 
-Current ranking: ITBEES.NS +15.5%, BANKBEES.NS +10.1%, PSUBNKBEES.NS +7.0%, NIFTYBEES.NS +6.5%, JUNIORBEES.NS -1.2% (filtered)
+Current ranking: ITBEES.NS +16.4%, BANKBEES.NS +10.9%, PSUBNKBEES.NS +8.4%, NIFTYBEES.NS +7.5%, JUNIORBEES.NS -0.0% (filtered)
 
 ## Core 3, quarterly, top 1
 
-Value ₹4,835 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,840.
-This week: strategy -1.43%, Nifty hold -1.43%.
+Value ₹4,868 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,874.
+This week: strategy -0.15%, Nifty hold -0.15%.
 Cash ₹259. Charges paid so far ₹5.62.
 
 Holdings:
-- NIFTYBEES.NS: 16 units, ₹4,576
+- NIFTYBEES.NS: 16 units, ₹4,609
 
-Pending order: none
+Pending order: {'NIFTYBEES.NS': 1.0}
 
-Current ranking: NIFTYBEES.NS +6.5%, JUNIORBEES.NS -1.2% (filtered), GOLDBEES.NS -15.1% (filtered)
+Current ranking: NIFTYBEES.NS +7.5%, JUNIORBEES.NS -0.0% (filtered), GOLDBEES.NS -15.7% (filtered)
 
 ## Fixed mix 40/20/20/20, 10% band
 
-Value ₹4,829 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,840.
-This week: strategy -1.11%, Nifty hold -1.43%.
+Value ₹4,844 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,874.
+This week: strategy -0.83%, Nifty hold -0.15%.
 Cash ₹601. Charges paid so far ₹5.22.
 
 Holdings:
-- NIFTYBEES.NS: 6 units, ₹1,716
-- JUNIORBEES.NS: 1 units, ₹768
-- MON100.NS: 3 units, ₹836
-- GOLDBEES.NS: 9 units, ₹909
+- NIFTYBEES.NS: 6 units, ₹1,728
+- JUNIORBEES.NS: 1 units, ₹775
+- MON100.NS: 3 units, ₹827
+- GOLDBEES.NS: 9 units, ₹913
 
 Pending order: none
 
-Current ranking: NIFTYBEES.NS +6.5%, JUNIORBEES.NS -1.2% (filtered), MON100.NS -14.1% (filtered), GOLDBEES.NS -15.1% (filtered)
+Current ranking: NIFTYBEES.NS +7.5%, JUNIORBEES.NS -0.0% (filtered), MON100.NS -15.0% (filtered), GOLDBEES.NS -15.7% (filtered)
 
 ## Momentum top 2 of 5, risk-weighted, quarterly
 
-Value ₹4,844 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,840.
-This week: strategy -0.99%, Nifty hold -1.43%.
+Value ₹4,870 (started ₹5,000 on 2026-12-11). Nifty ETF hold: ₹4,874.
+This week: strategy -0.15%, Nifty hold -0.15%.
 Cash ₹325. Charges paid so far ₹5.54.
 
 Holdings:
-- BANKBEES.NS: 3 units, ₹1,945
-- NIFTYBEES.NS: 9 units, ₹2,574
+- BANKBEES.NS: 3 units, ₹1,953
+- NIFTYBEES.NS: 9 units, ₹2,593
 
-Pending order: none
+Pending order: {'BANKBEES.NS': 0.44369324650873815, 'NIFTYBEES.NS': 0.5563067534912619}
 
-Current ranking: BANKBEES.NS +10.1%, NIFTYBEES.NS +6.5%, JUNIORBEES.NS -1.2% (filtered), MON100.NS -14.1% (filtered), GOLDBEES.NS -15.1% (filtered)
+Current ranking: BANKBEES.NS +10.9%, NIFTYBEES.NS +7.5%, JUNIORBEES.NS -0.0% (filtered), MON100.NS -15.0% (filtered), GOLDBEES.NS -15.7% (filtered)

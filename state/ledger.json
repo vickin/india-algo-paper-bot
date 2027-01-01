@@ -47,7 +47,13 @@
   "realized": [],
   "taxes_paid": 0.0
  },
- "pending": null,
+ "pending": {
+  "signal_date": "2026-12-31",
+  "weights": {
+   "ITBEES.NS": 0.5,
+   "PSUBNKBEES.NS": 0.5
+  }
+ },
  "last_signal": "2026-12-10",
  "equity": [
   {
@@ -114,78 +120,83 @@
    "date": "2026-12-30",
    "value": 4643.87,
    "benchmark": 4840.48
+  },
+  {
+   "date": "2026-12-31",
+   "value": 4664.49,
+   "benchmark": 4873.6
   }
  ],
  "benchmark_units": 16,
  "name": "8 ETFs, monthly, top 2",
  "benchmark_cash": 264.64013671875,
  "latest": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "prices": {
-   "NIFTYBEES.NS": 285.989990234375,
-   "JUNIORBEES.NS": 767.6699829101562,
-   "BANKBEES.NS": 648.3300170898438,
-   "PSUBNKBEES.NS": 101.0199966430664,
-   "CPSEETF.NS": 88.94999694824219,
-   "ITBEES.NS": 35.599998474121094,
-   "MON100.NS": 278.5400085449219,
-   "GOLDBEES.NS": 101.05000305175781,
-   "CASH": 1003.0377807722513
+   "NIFTYBEES.NS": 288.05999755859375,
+   "JUNIORBEES.NS": 774.7899780273438,
+   "BANKBEES.NS": 650.8599853515625,
+   "PSUBNKBEES.NS": 101.77999877929688,
+   "CPSEETF.NS": 90.37000274658203,
+   "ITBEES.NS": 35.65999984741211,
+   "MON100.NS": 275.6099853515625,
+   "GOLDBEES.NS": 101.44000244140625,
+   "CASH": 1003.1979193523024
   },
   "ranking": [
    {
     "ticker": "ITBEES.NS",
     "name": "Nifty IT",
-    "score": 0.15462465210968834,
+    "score": 0.1635859372331463,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "BANKBEES.NS",
     "name": "Nifty Bank",
-    "score": 0.10145540426450006,
+    "score": 0.1088564189734541,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "PSUBNKBEES.NS",
     "name": "Nifty PSU Bank",
-    "score": 0.07004040871184347,
+    "score": 0.08382378763693277,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "NIFTYBEES.NS",
     "name": "Nifty 50",
-    "score": 0.06463572980971632,
+    "score": 0.0745103951137579,
     "above_trend": true,
     "eligible": true
    },
    {
     "ticker": "JUNIORBEES.NS",
     "name": "Nifty Next 50",
-    "score": -0.011618307114916127,
+    "score": -3.942226611353128e-05,
     "above_trend": true,
     "eligible": false
    },
    {
     "ticker": "CPSEETF.NS",
     "name": "CPSE",
-    "score": -0.057723446238239606,
+    "score": -0.04847586244978547,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "MON100.NS",
     "name": "Nasdaq 100",
-    "score": -0.14111174729144932,
+    "score": -0.14978483489578165,
     "above_trend": false,
     "eligible": false
    },
    {
     "ticker": "GOLDBEES.NS",
     "name": "Gold",
-    "score": -0.15115794891432194,
+    "score": -0.15675468365632061,
     "above_trend": false,
     "eligible": false
    }
